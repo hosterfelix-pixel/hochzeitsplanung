@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hochzeitsplanung · Alter Obstkeller</title>
+<meta name="claude:search" content="Planungstool für die Hochzeit im Alten Obstkeller am 31. Juli 2027 im Apple-Design: Übersicht, Angebotsrechner mit Gesamtpreis, Budgetplaner mit allen Kostenpunkten, Raum- und Bestuhlungsplaner für Saal, Salon, Galerie, Terrasse und Garten sowie Einladungsübersicht mit Gästeliste, Feier-Zusagen und Summen.">
+<style>
+:root{
+  --bg:#f5f5f7;--card:#ffffff;--card2:#fbfbfd;--ink:#1d1d1f;--mute:#6e6e73;--line:rgba(60,60,67,.14);--fill:rgba(120,120,128,.12);--fill2:rgba(120,120,128,.08);
+  --blue:#0071e3;--blue-t:rgba(0,113,227,.12);--green:#248a3d;--green-t:rgba(36,138,61,.13);--orange:#b25000;--orange-t:rgba(255,149,0,.16);--red:#d70015;--red-t:rgba(255,59,48,.13);--purple:#8944ab;
+  --glass:rgba(251,251,253,.74);--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);--floor:#f7f6f2;--grid:rgba(0,0,0,.06);--wall:#8e8e93;
+  --tab:#e9e3d6;--tabs:#c9bda5;--chair:#b9b2a4;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#000000;--card:#1c1c1e;--card2:#232326;--ink:#f5f5f7;--mute:#a1a1a6;--line:rgba(235,235,245,.14);--fill:rgba(120,120,128,.28);--fill2:rgba(120,120,128,.18);
+  --blue:#2997ff;--blue-t:rgba(41,151,255,.18);--green:#30d158;--green-t:rgba(48,209,88,.16);--orange:#ff9f0a;--orange-t:rgba(255,159,10,.18);--red:#ff453a;--red-t:rgba(255,69,58,.18);--purple:#bf5af2;
+  --glass:rgba(28,28,30,.72);--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.4);--floor:#242426;--grid:rgba(255,255,255,.07);--wall:#636366;
+  --tab:#4a4638;--tabs:#6b6450;--chair:#6e6a5d;}}
+:root[data-theme="dark"]{
+  --bg:#000000;--card:#1c1c1e;--card2:#232326;--ink:#f5f5f7;--mute:#a1a1a6;--line:rgba(235,235,245,.14);--fill:rgba(120,120,128,.28);--fill2:rgba(120,120,128,.18);
+  --blue:#2997ff;--blue-t:rgba(41,151,255,.18);--green:#30d158;--green-t:rgba(48,209,88,.16);--orange:#ff9f0a;--orange-t:rgba(255,159,10,.18);--red:#ff453a;--red-t:rgba(255,69,58,.18);--purple:#bf5af2;
+  --glass:rgba(28,28,30,.72);--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.4);--floor:#242426;--grid:rgba(255,255,255,.07);--wall:#636366;
+  --tab:#4a4638;--tabs:#6b6450;--chair:#6e6a5d;}
+:root{color-scheme:light dark}
+:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.011em;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.022em}
+h1{font-size:clamp(30px,5vw,48px);font-weight:700;line-height:1.05;letter-spacing:-.03em}
+h2{font-size:22px;font-weight:700;line-height:1.15}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mute{color:var(--mute)}.sm{font-size:13px}.xs{font-size:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Navigation ---------- */
+.nav{position:sticky;top:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:.5px solid var(--line)}
+.nav-in{max-width:1280px;margin:auto;display:flex;align-items:center;gap:18px;padding:10px 20px}
+.brand{display:flex;flex-direction:column;line-height:1.15;flex:none}
+.brand b{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.brand span{font-size:12px;color:var(--mute)}
+.tabs{display:flex;gap:2px;background:var(--fill);padding:2px;border-radius:10px;margin:0 auto}
+.tabs button{border:0;background:transparent;border-radius:8px;padding:6px 14px;font-size:13.5px;font-weight:500;color:var(--ink);display:flex;gap:7px;align-items:center;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.tabs button svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04);font-weight:600}
+.tabs button[aria-selected=true] svg{stroke:var(--blue);opacity:1}
+.sv{font-size:12px;color:var(--mute);min-width:84px;text-align:right}
+@media(max-width:860px){
+  .nav-in{padding:10px 16px}.sv{margin-left:auto}
+  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;border-radius:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-top:.5px solid var(--line);justify-content:space-around;z-index:40;gap:0}
+  .tabs button{flex-direction:column;gap:2px;font-size:10.5px;padding:5px 4px;flex:1;border-radius:8px;color:var(--mute)}
+  .tabs button svg{width:24px;height:24px}
+  .tabs button[aria-selected=true]{background:transparent;box-shadow:none;color:var(--blue)}
+}
+
+/* ---------- Layout ---------- */
+main{max-width:1280px;margin:auto;padding:28px 20px 120px}
+.tabpane{display:none}.tabpane.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.phead{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-end;margin:6px 0 22px}
+.phead p{color:var(--mute);margin-top:6px;font-size:17px;max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+@media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px}
+.card.flat{box-shadow:none;border:.5px solid var(--line)}
+.sticky{position:sticky;top:78px}
+@media(max-width:1000px){.sticky{position:static}}
+.sec{margin:0 0 26px}
+.sec>.sh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 6px 8px}
+.sec>.sh h2{font-size:21px}
+.sec>.sh .sub{color:var(--blue);font-weight:600}
+.sec>.intro{color:var(--mute);font-size:13.5px;margin:0 6px 10px}
+.lst{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 14px;align-items:center;padding:12px 16px;border-top:.5px solid var(--line);transition:background .2s}
+.lr:first-child{border-top:0}
+.lr.on{background:var(--blue-t)}
+.lr .nm{font-weight:500}
+.lr .ds{color:var(--mute);font-size:13px}
+.lr .pr{color:var(--mute);font-size:12.5px;text-align:right;line-height:1.3}
+.lr .lt{font-weight:600;min-width:74px;text-align:right}
+.lr .ctl{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+@media(max-width:620px){.lr{grid-template-columns:minmax(0,1fr) auto}.lr .pr{display:none}.lr .ctl{grid-column:1/-1;justify-content:space-between}}
+.alert{border-radius:12px;padding:10px 14px;font-size:13.5px;margin:10px 0;background:var(--orange-t);color:var(--orange)}
+.alert.red{background:var(--red-t);color:var(--red)}.alert.blue{background:var(--blue-t);color:var(--blue)}.alert.green{background:var(--green-t);color:var(--green)}
+.alert b{font-weight:600}
+
+/* Controls */
+.stp{display:inline-flex;align-items:center;background:var(--fill);border-radius:10px;overflow:hidden;height:34px}
+.stp button{border:0;background:transparent;width:36px;height:34px;font-size:19px;line-height:1;color:var(--blue);font-weight:500}
+.stp button:active{background:var(--fill)}
+.stp input{width:52px;height:34px;border:0;background:transparent;text-align:center;font-weight:600;-moz-appearance:textfield}
+.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.sw{position:relative;width:51px;height:31px;display:inline-block;flex:none}
+.sw input{opacity:0;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1;width:100%;height:100%}
+.sw i{position:absolute;inset:0;border-radius:20px;background:var(--fill);transition:background .25s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.3,1.3,.5,1)}
+.sw input:checked+i{background:#34c759}
+.sw input:checked+i::after{transform:translateX(20px)}
+.sw input:focus-visible+i{outline:3px solid color-mix(in srgb,var(--blue) 55%,transparent);outline-offset:2px}
+.field{height:36px;border:0;border-radius:10px;background:var(--fill);padding:0 12px;width:100%}
+.field:focus{outline:2px solid var(--blue);outline-offset:0;background:var(--card)}
+select.field{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;background-color:var(--fill)}
+.btn{border:0;border-radius:980px;padding:8px 16px;font-weight:500;font-size:14px;background:var(--fill);color:var(--blue);min-height:34px;transition:filter .15s,transform .1s}
+.btn:hover{filter:brightness(.96)}.btn:active{transform:scale(.97)}
+.btn.p{background:var(--blue);color:#fff}
+.btn.g{background:var(--green-t);color:var(--green)}
+.btn.d{color:var(--red);background:var(--red-t)}
+.btn.sm{padding:5px 12px;min-height:28px;font-size:13px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:inline-flex;background:var(--fill);padding:2px;border-radius:9px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:980px;padding:2px 10px;font-size:12px;font-weight:600;background:var(--fill);color:var(--mute);white-space:nowrap}
+.pill.green{background:var(--green-t);color:var(--green)}.pill.orange{background:var(--orange-t);color:var(--orange)}.pill.red{background:var(--red-t);color:var(--red)}.pill.blue{background:var(--blue-t);color:var(--blue)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;gap:2px;text-align:left;border:0;color:inherit}
+.kpi .k{font-size:12.5px;color:var(--mute);font-weight:500}
+.kpi .v{font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12.5px;color:var(--mute)}
+.kpi .v.good{color:var(--green)}.kpi .v.bad{color:var(--red)}.kpi .v.blue{color:var(--blue)}
+button.kpi{cursor:pointer;transition:transform .15s}button.kpi:active{transform:scale(.98)}
+.bar{height:8px;border-radius:6px;background:var(--fill);overflow:hidden;display:flex}
+.bar span{display:block;height:100%}
+.meter{position:relative;height:12px;background:var(--fill);border-radius:8px;overflow:visible}
+.meter .f{height:100%;border-radius:8px;background:var(--blue);transition:width .4s}
+.meter .mk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:2px}
+
+/* Summary card (Angebot) */
+.sum h2{margin-bottom:8px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14.5px}
+.ln.t{border-top:.5px solid var(--line);margin-top:8px;padding-top:12px;font-weight:700;font-size:21px;letter-spacing:-.02em}
+.ln.m{color:var(--mute);font-size:13px}
+.big{font-size:44px;font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+#o-sel div{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:.5px solid var(--line);font-size:13px}
+
+/* Budget */
+.cat{background:var(--card);border-radius:18px;box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;--c:hsl(var(--h) 70% 48%)}
+.cat>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:10px minmax(0,1fr) auto auto 18px;gap:14px;align-items:center;padding:14px 18px}
+.cat>summary::-webkit-details-marker{display:none}
+.cat>summary .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cat>summary b{font-size:16px;font-weight:600}
+.cat>summary .chev{width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .2s;justify-self:end}
+.cat[open]>summary .chev{transform:rotate(45deg)}
+.cat .hdr,.cat .brow{display:grid;grid-template-columns:minmax(190px,1fr) 56px 80px 80px 84px 80px 104px 24px;gap:8px;padding:8px 18px;align-items:center}
+.cat .hdr{font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-top:.5px solid var(--line)}
+.cat .brow{border-top:.5px solid var(--line)}
+.cat .brow.off{opacity:.5}
+.cat .brow .nm{font-weight:500;line-height:1.3}
+.cat .brow .hint{font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px}
+.cat .brow input.field,.cat .brow select.field{height:32px;padding:0 8px;text-align:right;font-size:14px}
+.cat .brow select.field{text-align:left;padding-right:24px}
+.cat .brow input.field:read-only{background:transparent;color:var(--blue);font-weight:600}
+.cat .brow .calc{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.cat .add{padding:10px 18px;border-top:.5px solid var(--line)}
+.cat .x:empty{display:none}
+.cat .del{border:0;background:transparent;color:var(--mute);font-size:18px;width:28px;height:28px;border-radius:8px}
+.cat .del:hover{background:var(--red-t);color:var(--red)}
+@media(max-width:900px){
+  .cat .hdr{display:none}
+  .cat .brow{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px}
+  .cat .brow>.nm,.cat .brow>.x{grid-column:1/-1}
+  .cat .brow>[data-l]::before{content:attr(data-l);display:block;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+  .cat>summary{grid-template-columns:10px minmax(0,1fr) auto 18px}.cat>summary .xs{display:none}
+}
+.legend{display:grid;gap:8px}
+.legend a{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px;color:inherit;text-decoration:none}
+.legend i{width:10px;height:10px;border-radius:50%}
+.legend .b{grid-column:2/4;height:5px;border-radius:4px;background:var(--fill);overflow:hidden}
+.legend .b span{display:block;height:100%;border-radius:4px}
+textarea.csv{width:100%;min-height:160px;border:0;border-radius:12px;background:var(--fill);padding:12px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:10px}
+
+/* Raum */
+.rtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.rooms{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:thin}
+.rchip{flex:none;border:0;text-align:left;background:var(--card);border-radius:14px;padding:9px 14px;box-shadow:var(--shadow);min-width:132px;transition:box-shadow .2s}
+.rchip b{display:block;font-size:14px;font-weight:600}
+.rchip span{font-size:12px;color:var(--mute)}
+.rchip[aria-pressed=true]{box-shadow:0 0 0 2px var(--blue),var(--shadow)}
+.rchip .sc{font-size:11.5px;font-weight:600;color:var(--blue)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.pal button{border:0;background:var(--fill2);border-radius:12px;padding:8px 10px;text-align:left;font-size:13px;font-weight:500;display:flex;flex-direction:column;gap:1px;transition:background .15s}
+.pal button:hover{background:var(--blue-t)}
+.pal button small{font-size:11px;color:var(--mute);font-weight:400}
+.canvas-wrap{overflow:auto;border-radius:14px;background:var(--floor);border:.5px solid var(--line);max-height:76vh}
+#rsvg{display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#rsvg .it{cursor:grab}#rsvg .it:active{cursor:grabbing}
+#rsvg text{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;pointer-events:none}
+.insp label{display:block;font-size:11.5px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
+.insp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.inv-tbl td,.inv-tbl th{padding:7px 4px;border-top:.5px solid var(--line);text-align:right}
+.inv-tbl th{border-top:0;color:var(--mute);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.inv-tbl td:first-child,.inv-tbl th:first-child{text-align:left}
+.cap{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-top:.5px solid var(--line)}
+.cap:first-child{border-top:0}
+
+/* Einladungen */
+.itbl{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:auto;max-height:72vh}
+.irow{display:grid;grid-template-columns:34px minmax(170px,1.6fr) minmax(110px,1fr) minmax(130px,1fr) 58px 58px 62px 74px 76px 76px 64px minmax(130px,1.3fr) 34px;gap:6px;align-items:center;padding:5px 14px;border-top:.5px solid var(--line);min-width:1200px}
+.irow.h{position:sticky;top:0;z-index:2;background:var(--card);font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;border-top:0;border-bottom:.5px solid var(--line);padding-top:10px;padding-bottom:10px}
+.irow input,.irow select{height:30px;border:0;border-radius:8px;background:transparent;padding:0 6px;width:100%;font-size:13.5px}
+.irow input:hover,.irow select:hover{background:var(--fill2)}
+.irow input:focus,.irow select:focus{background:var(--card);outline:2px solid var(--blue)}
+.irow input.n{text-align:center}
+.irow .idx{color:var(--mute);font-size:12px;text-align:center}
+.irow .tg{border:0;border-radius:980px;height:26px;font-size:12px;font-weight:600;background:var(--fill);color:var(--mute);padding:0 8px;width:100%}
+.tg.Ja,.tg.on{background:var(--green-t);color:var(--green)}.tg.Vllt{background:var(--orange-t);color:var(--orange)}.tg.Nein{background:var(--fill);color:var(--mute)}
+.irow.s-nein .nmi{opacity:.75}
+.irow .del{border:0;background:transparent;color:var(--mute);font-size:16px;width:28px;height:28px;border-radius:8px}
+.irow .del:hover,.irow .del.arm{background:var(--red-t);color:var(--red)}
+.prio{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;font-size:12px;font-weight:700;color:#fff}
+.prio.A{background:#ff3b30}.prio.B{background:#ff9500}.prio.C{background:#34c759}.prio.D{background:#0a84ff}.prio.E{background:#8e8e93}
+
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:rgba(30,30,32,.92);color:#fff;padding:10px 18px;border-radius:980px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;max-width:90vw;text-align:center;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.hero{background:linear-gradient(135deg,#0a84ff 0%,#5e5ce6 55%,#bf5af2 100%);color:#fff;border-radius:26px;padding:34px 30px;margin-bottom:22px;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end;box-shadow:var(--shadow)}
+.hero h1{color:#fff}.hero p{opacity:.9;margin-top:8px;font-size:17px}
+.hero .cd{text-align:right}.hero .cd b{display:block;font-size:64px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.hero .cd span{opacity:.9}
+.todo{display:grid;gap:0}
+.todo div{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:.5px solid var(--line)}
+.todo div:first-child{border-top:0}
+.todo .d{flex:none;width:92px;font-weight:600;font-size:13px;color:var(--blue)}
+</style>
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <div class="brand"><b>Hochzeitsplanung</b><span>Alter Obstkeller · Sa, 31.07.2027</span></div>
+  <nav class="tabs" role="tablist" aria-label="Bereiche">
+    <button role="tab" data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Übersicht</button>
+    <button role="tab" data-tab="offer" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v17l-3-2-2.5 2L12 19l-2.5 2L7 19l-3 2z"/><path d="M8 9h8M8 13h5"/></svg>Angebot</button>
+    <button role="tab" data-tab="budget" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</button>
+    <button role="tab" data-tab="room" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h8M11 12v8M15 4v5h6"/></svg>Raumplan</button>
+    <button role="tab" data-tab="plan" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg>Zeitplan</button>
+    <button role="tab" data-tab="inv" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Einladungen</button>
+  </nav>
+  <div class="sv" id="saveState" aria-live="polite"></div>
+</div></header>
+
+<main>
+<!-- ============ ÜBERSICHT ============ -->
+<section class="tabpane on" id="pane-home" role="tabpanel">
+  <div class="hero">
+    <div><h1>Hochzeit im<br>Alten Obstkeller</h1><p>Samstag, 31. Juli 2027 · Mönchberg · Aufbau ab Freitag 12 Uhr</p></div>
+    <div class="cd"><b class="num" id="h-days">–</b><span id="h-days-l">Tage bis zur Hochzeit</span></div>
+  </div>
+  <div id="h-alerts"></div>
+  <div class="kpis" id="h-kpis"></div>
+  <div class="grid2">
+    <div class="card"><h2 style="margin-bottom:12px">Gästezahl abgleichen</h2><div id="h-guests"></div></div>
+    <div class="card"><h2 style="margin-bottom:6px">Wichtige Termine</h2>
+      <div class="todo" id="h-todo"></div></div>
+  </div>
+</section>
+
+<!-- ============ ANGEBOT ============ -->
+<section class="tabpane" id="pane-offer" role="tabpanel">
+  <div class="phead"><div><h1>Angebot</h1><p>Preisrechner für den Alten Obstkeller – Angebot vom 19.12.2026. Alles brutto inkl. 19 % MwSt.</p></div>
+    <div style="text-align:right"><div class="mute sm">Euer Gesamtpreis</div><div class="big" id="o-hTotal"></div><div class="mute sm" id="o-hDiff"></div></div></div>
+  <div id="o-expired"></div>
+  <div class="grid2"><div id="o-list"></div>
+  <aside class="card sum sticky" id="o-sum">
+    <h2>Zusammenfassung</h2>
+    <div class="ln"><span>Pos. 1 Raummiete</span><span class="num" id="o-sRaum"></span></div>
+    <div class="ln"><span>Pos. 2 Nebenkosten</span><span class="num" id="o-sNk"></span></div>
+    <div class="ln"><span>Optionen &amp; Mietartikel</span><span class="num" id="o-sOpt"></span></div>
+    <div class="ln"><span>Eventualkosten</span><span class="num" id="o-sEv"></span></div>
+    <div class="ln t"><span>Gesamt brutto</span><span class="num" id="o-sTot"></span></div>
+    <div class="ln m"><span>davon 19 % MwSt</span><span class="num" id="o-sMwst"></span></div>
+    <div class="ln m"><span>pro Gast</span><span class="num" id="o-sPP"></span></div>
+    <div style="margin:14px 0"><div class="bar" id="o-bar"></div><div class="mute xs" id="o-barL" style="margin-top:6px"></div></div>
+    <div class="ln"><span>Anzahlung bei Vertrag</span><span class="num">1.950,00 €</span></div>
+    <div class="ln"><span>Rest nach der Feier</span><span class="num" id="o-sRest"></span></div>
+    <div class="btns" style="margin-top:14px"><button class="btn p" id="o-copy">Auswahl kopieren</button><button class="btn" id="o-reset">Zurücksetzen</button></div>
+    <div class="mute xs" id="o-copyMsg" style="margin-top:6px"></div>
+    <div id="o-sel" style="margin-top:12px"></div>
+  </aside></div>
+</section>
+
+<!-- ============ BUDGET ============ -->
+<section class="tabpane" id="pane-budget" role="tabpanel">
+  <div class="phead"><div><h1>Budget</h1><p>Alle Kostenpunkte einer Hochzeit – geplant, tatsächlich und bezahlt. Die Location kommt automatisch aus dem Angebot.</p></div></div>
+  <div class="card" style="margin-bottom:18px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;align-items:end">
+      <div><label class="mute xs" for="b-budget">Zielbudget (€)</label><input class="field" id="b-budget" inputmode="decimal" autocomplete="off"></div>
+      <div><label class="mute xs" for="b-guests">Gäste (Feier)</label><input class="field" id="b-guests" inputmode="numeric" autocomplete="off"></div>
+      <div><label class="mute xs" for="b-buffer">Puffer (%)</label><input class="field" id="b-buffer" inputmode="decimal" autocomplete="off"></div>
+      <label style="display:flex;gap:12px;align-items:center;min-height:36px"><span class="sw"><input type="checkbox" id="b-link"><i></i></span><span class="sm">Location aus Angebot übernehmen</span></label>
+    </div>
+  </div>
+  <div class="kpis" id="b-kpis"></div>
+  <div class="grid2">
+    <div id="b-sections"></div>
+    <aside class="card sticky"><h2 style="margin-bottom:6px">Verteilung</h2>
+      <div style="margin:12px 0 16px"><div class="meter"><div class="f" id="b-fill"></div><div class="mk" id="b-mark"></div></div>
+      <div class="mute xs" id="b-meterL" style="margin-top:8px"></div></div>
+      <div class="legend" id="b-cats"></div>
+      <div class="btns" style="margin-top:16px"><button class="btn" id="b-csv">Als CSV anzeigen</button><button class="btn" id="b-reset">Zurücksetzen</button></div>
+      <textarea class="csv" id="b-csvta" hidden readonly aria-label="CSV-Export"></textarea>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ RAUM ============ -->
+<section class="tabpane" id="pane-room" role="tabpanel">
+  <div class="phead"><div><h1>Raumplan</h1><p>Bestuhlung für die Räume des Alten Obstkellers – Tische ziehen, Sitzplätze zählen, Mietartikel direkt ins Angebot übernehmen.</p></div></div>
+  <div class="rooms" id="r-rooms" role="group" aria-label="Räume"></div>
+  <div class="grid2" style="grid-template-columns:minmax(0,1fr) 340px">
+    <div>
+      <div class="card" style="padding:14px">
+        <div class="rtools">
+          <div id="r-title" style="font-weight:600;font-size:17px;margin-right:auto"></div>
+          <label class="sm mute" style="display:flex;gap:6px;align-items:center">Breite<input class="field" id="r-w" inputmode="decimal" style="width:64px;text-align:center"> m</label>
+          <label class="sm mute" style="display:flex;gap:6px;align-items:center">Tiefe<input class="field" id="r-h" inputmode="decimal" style="width:64px;text-align:center"> m</label>
+          <span class="pill blue num" id="r-area"></span>
+        </div>
+        <div class="rtools">
+          <div class="seg" id="r-zoom" role="group" aria-label="Zoom"><button data-z="-4" aria-pressed="false" aria-label="Verkleinern">−</button><button data-z="4" aria-pressed="false" aria-label="Vergrößern">+</button></div>
+          <label class="sm" style="display:flex;gap:8px;align-items:center"><span class="sw" style="transform:scale(.8);margin:-3px"><input type="checkbox" id="r-snap"><i></i></span>Raster 25 cm</label>
+          <button class="btn sm" id="r-undo">Rückgängig</button>
+          <span class="mute xs" id="r-hint" style="margin-left:auto">Ziehen zum Verschieben · R = drehen · Entf = löschen</span>
+        </div>
+        <div class="canvas-wrap" id="r-wrap"><svg id="rsvg" role="img" aria-label="Raumplan"></svg></div>
+        <div class="alert blue" style="margin:12px 0 0;font-size:12.5px" id="r-note"></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h2 style="margin-bottom:10px">Hinzufügen</h2>
+        <div class="pal" id="r-pal"></div>
+        <h3 style="margin:18px 0 8px">Vorlagen für den aktuellen Raum</h3>
+        <div class="btns" id="r-presets"></div>
+      </div>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start" class="sticky">
+      <div class="card insp" id="r-insp"></div>
+      <div class="card" id="r-cap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EINLADUNGEN ============ -->
+<section class="tabpane" id="pane-inv" role="tabpanel">
+  <div class="phead"><div><h1>Einladungen</h1><p>Wen wir einladen und wozu – Trauung, Feier, Zusagen. Basiert auf eurer Excel-Liste und rechnet dieselben Summen.</p></div>
+    <div class="btns"><button class="btn p" id="i-add">Neue Einladung</button><button class="btn" id="i-csv">Als CSV anzeigen</button><button class="btn" id="i-imp">CSV importieren</button></div></div>
+  <div class="kpis" id="i-kpis"></div>
+  <div class="card flat" style="margin-bottom:18px;padding:12px 14px;display:grid;grid-template-columns:minmax(180px,2fr) repeat(4,minmax(110px,1fr));gap:10px">
+    <input class="field" id="i-q" type="search" placeholder="Suchen (Name, Gruppe, Notiz)" aria-label="Suchen" autocomplete="off">
+    <select class="field" id="i-fg" aria-label="Gruppe filtern"></select>
+    <select class="field" id="i-fp" aria-label="Priorität filtern"><option value="">Alle Prioritäten</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+    <select class="field" id="i-ff" aria-label="Feier filtern"><option value="">Feier: alle</option><option value="Ja">Feier: Ja</option><option value="Vllt">Feier: Vielleicht</option><option value="Nein">Feier: Nein</option></select>
+    <select class="field" id="i-sort" aria-label="Sortieren"><option value="n">Reihenfolge Excel</option><option value="name">Name A–Z</option><option value="gruppe">Gruppe</option><option value="prio">Priorität</option><option value="anzahl">Personen ↓</option></select>
+  </div>
+  <textarea class="csv" id="i-csvta" hidden readonly aria-label="CSV-Export" style="margin:0 0 16px"></textarea>
+  <div class="card flat" id="i-impbox" hidden style="margin-bottom:16px"><p class="sm mute" style="margin-bottom:8px">CSV hier einfügen (Spalten wie beim Export: Gruppe; Stand; Name; Anzahl; Davon Kinder; Priorität; Trauung; Feier; Versendet; Zusagen; Notiz). Die erste Zeile mit Überschriften wird übersprungen.</p><textarea class="csv" id="i-impta" aria-label="CSV einfügen" style="margin:0 0 10px"></textarea><div class="btns"><button class="btn p" id="i-impgo">Zur Liste hinzufügen</button><button class="btn" id="i-impcancel">Abbrechen</button></div></div>
+  <div class="itbl" id="i-tbl"></div>
+  <datalist id="dl-gruppe"></datalist><datalist id="dl-stand"></datalist>
+  <div class="grid2" style="margin-top:22px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+    <div class="card"><h2 style="margin-bottom:10px">Nach Gruppe</h2><table class="inv-tbl" id="i-bygroup"></table></div>
+    <div class="card"><h2 style="margin-bottom:4px">Nach Priorität</h2><p class="mute sm" style="margin-bottom:10px">Falls die Feier kleiner werden muss: so viele Feiergäste (Ja) ergeben sich, wenn ihr bis zu dieser Priorität einladet.</p><table class="inv-tbl" id="i-byprio"></table></div>
+  </div>
+</section>
+
+<!-- ============ ZEITPLAN ============ -->
+<section class="tabpane" id="pane-plan" role="tabpanel">
+  <div class="phead"><div><h1>Zeitplan</h1><p>Was wann ansteht – vom Vertrag bis zum Tag danach. Termine rechnen sich vom 31.07.2027 zurück; ihr könnt alles anpassen und abhaken.</p></div>
+    <div class="btns"><button class="btn p" id="p-add">Neue Aufgabe</button><button class="btn" id="p-reset">Standardliste neu laden</button></div></div>
+  <div class="kpis" id="p-kpis"></div>
+  <div class="card flat" style="margin-bottom:18px;padding:12px 14px;display:grid;grid-template-columns:minmax(180px,2fr) repeat(2,minmax(120px,1fr));gap:10px">
+    <input class="field" id="p-q" type="search" placeholder="Aufgaben suchen" aria-label="Aufgaben suchen" autocomplete="off">
+    <select class="field" id="p-fc" aria-label="Bereich filtern"></select>
+    <select class="field" id="p-fs" aria-label="Status filtern"><option value="open">Nur offene</option><option value="all">Alle</option><option value="done">Nur erledigte</option></select>
+  </div>
+  <div id="p-list"></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+window.P=window.P||{};P.SEED=[];
+
+const CATS=[
+ {id:'sa',name:'Standesamt & Behörden',h:215},
+ {id:'ki',name:'Kirche',h:255},
+ {id:'lo',name:'Location',h:160},
+ {id:'ca',name:'Catering & Getränke',h:25},
+ {id:'ou',name:'Outfit & Styling',h:335},
+ {id:'ri',name:'Ringe & Schmuck',h:45},
+ {id:'fo',name:'Foto & Video',h:185},
+ {id:'mu',name:'Musik & Unterhaltung',h:285},
+ {id:'de',name:'Deko, Blumen & Papeterie',h:100},
+ {id:'or',name:'Organisation & Sonstiges',h:10}
+];
+const STATUS=[['offen','Offen'],['angefragt','Angefragt'],['gebucht','Gebucht'],['bezahlt','Bezahlt'],['entfaellt','Entfällt']];
+// [id, Kategorie, Posten, Menge, Einzelpreis, proPerson, Status, Richtwert]
+const ITEMS=[
+ ['sa1','sa','Anmeldung der Eheschließung (Prüfung Ehefähigkeit)',1,55,0,'offen','55 € bei deutschen Staatsangehörigen (Stadt Aschaffenburg). Mit ausländischem Recht +30 € pro Person.'],
+ ['sa2','sa','Zuschlag ausländisches Recht',0,30,0,'offen','30 € pro Person, nur wenn ausländisches Recht zu beachten ist (Stadt Aschaffenburg).'],
+ ['sa3','sa','Trauung im Rathaus Aschaffenburg (werktags)',1,0,0,'offen','Keine weiteren Gebühren (Stadt Aschaffenburg).'],
+ ['sa4','sa','Trauung im „Alten Forstamt“ oder an anderem besonderen Ort',0,400,0,'offen','350 bis 450 € an Trautagen (Stadt Aschaffenburg). Menge auf 1 setzen, wenn gewünscht.'],
+ ['sa5','sa','Trauung in anderem Standesamt oder außerhalb der Geschäftsräume',0,40,0,'offen','Ca. 40 € bei anderem Standesamt, ca. 75 € außerhalb der Geschäftsräume (scheidung.org).'],
+ ['sa6','sa','Eheurkunde und beglaubigte Ausfertigungen',2,10,0,'offen','Schätzwert 10 bis 20 € je Ausfertigung.'],
+ ['sa7','sa','Stammbuch',1,30,0,'offen','Schätzwert 20 bis 40 €, optional.'],
+ ['sa8','sa','Urkunden beschaffen (Geburtsurkunde, Übersetzungen)',1,0,0,'offen','Je nach Bedarf unterschiedlich.'],
+ ['sa9','sa','Neue Ausweispapiere bei Namensänderung',0,0,0,'offen','Gebühren beim Bürgeramt erfragen.'],
+
+ ['ki1','ki','Spende oder Gebühr Kirche',1,150,0,'offen','Meist eine Spende statt fester Gebühr: 100 bis 300 € (Bridebook).'],
+ ['ki2','ki','Organist',1,100,0,'offen','100 bis 250 € (Bridebook), teils ca. 100 € (Sparkasse).'],
+ ['ki3','ki','Chor oder Solisten',0,350,0,'offen','200 bis 500 € (Bridebook).'],
+ ['ki4','ki','Blumenschmuck Kirche',1,100,0,'offen','200 bis 500 € beim Floristen (Bridebook). Mit selbst gebundenen Blumen deutlich weniger, Wert ist ein Schätzwert.'],
+ ['ki5','ki','Traugespräch und Verwaltung',0,75,0,'offen','50 bis 100 € bei manchen Kirchen (Bridebook).'],
+ ['ki6','ki','Foto- oder Videoerlaubnis',0,100,0,'offen','50 bis 150 € bei manchen Kirchen (Bridebook).'],
+ ['ki7','ki','Küster, Mesner und Ministranten',0,20,0,'offen','Regional verschieden, im Pfarrbüro erfragen. Beispiel: 10 € je Ministrant (Pfarren in Wien).'],
+ ['ki8','ki','Liedhefte und Programmhefte',1,0.5,1,'offen','Druck ca. 0,50 € pro Stück im Online-Copyshop, individuell bis 10 € (N26).'],
+
+ ['lo1','lo','Locationmiete (Scheune, Hof, Schloss)',1,2750,0,'offen','Ø 2.901 € Miete ohne Catering (Bridebook 2026). Schloss oder Burg liegt in den Gesamtkosten deutlich über Restaurant oder Landhaus.'],
+ ['lo2','lo','Pauschalpaket Location inkl. Catering',0,0,0,'offen','Ø 8.568 € für Location inklusive Catering (Bridebook 2026). Bei Pauschale die Catering-Posten auf 0 setzen.'],
+ ['lo3','lo','Endreinigung',0,0,0,'offen','Wird oft separat berechnet und gern vergessen (Sparkasse).'],
+ ['lo4','lo','Technik, Bestuhlung und Mobiliar',0,0,0,'offen','Oft als Extra buchbar, im Angebot prüfen.'],
+ ['lo5','lo','Strom, Heizung und Nebenkosten',0,0,0,'offen','Im Angebot nachfragen, ob enthalten.'],
+ ['lo6','lo','Zelt oder Plan B bei Regen',0,0,0,'offen','Nur bei Außenzeremonie relevant.'],
+ ['lo7','lo','Übernachtung Brautpaar',0,0,0,'offen','0 bis 300 € (Herold).'],
+ ['lo8','lo','Helfer für Auf- und Abbau',0,0,0,'offen','Bei Selbstorganisation oft ein Dankeschön oder Verpflegung.'],
+
+ ['ca1','ca','Buffet pro Person',1,45,1,'offen','30 bis 55 € pro Person (Herold). Hauseigenes Catering im Schnitt ca. 62 € pro Person (Bridebook).'],
+ ['ca2','ca','Sektempfang und Fingerfood',1,0,1,'offen','Optional, Preis pro Person eintragen.'],
+ ['ca3','ca','Getränke nach Verbrauch',1,20,1,'offen','Planwert pro Person. Eine Flatrate liegt bei ca. 45 € pro Person (deutschland-rechner.de).'],
+ ['ca4','ca','Hochzeitstorte und Dessert',1,275,0,'offen','Schätzwert 200 bis 350 €.'],
+ ['ca5','ca','Kaffee, Kuchen oder Mitternachtssnack',1,0,1,'offen','Optional, Preis pro Person eintragen.'],
+ ['ca6','ca','Servicepersonal extra',0,0,0,'offen','Je nach Location bereits im Angebot enthalten.'],
+ ['ca7','ca','Korkgeld oder Gläsermiete',0,0,0,'offen','Nur bei eigenen Getränken oder Gläsern.'],
+ ['ca8','ca','Probeessen',0,0,0,'offen','Wird oft zusätzlich berechnet (Sparkasse).'],
+ ['ca9','ca','Kindermenüs',0,0,0,'offen','Meist günstiger als Erwachsenenpreis.'],
+ ['ca10','ca','Verpflegung der Dienstleister (Fotograf, DJ)',2,0,0,'offen','Dienstleister werden üblicherweise mit verpflegt. Preis wie Buffet pro Person ansetzen.'],
+
+ ['ou1','ou','Brautkleid',1,1150,0,'offen','Euer Rahmen 800 bis 1.500 €. Ø Kleidung und Styling gesamt 3.377 € (Bridebook).'],
+ ['ou2','ou','Änderungen und Schneiderin',0,0,0,'offen','Kleid fast immer anpassen lassen, Angebot einholen.'],
+ ['ou3','ou','Schleier, Schuhe und Accessoires (Braut)',0,0,0,'offen','Individuell.'],
+ ['ou4','ou','Anzug Bräutigam',1,450,0,'offen','Euer Rahmen 300 bis 600 €. Herold: 800 bis 1.000 € für gehobene Anzüge.'],
+ ['ou5','ou','Hemd, Schuhe und Krawatte',0,0,0,'offen','Individuell.'],
+ ['ou6','ou','Friseur und Make-up Braut (inkl. Probe)',1,325,0,'offen','Schätzwert 250 bis 400 €. Herold: 150 bis 200 € für Make-up und Styling.'],
+ ['ou7','ou','Friseur Bräutigam',0,0,0,'offen','Individuell.'],
+ ['ou8','ou','Outfits für Trauzeugen und Kinder',0,0,0,'offen','Meist von den Beteiligten selbst getragen.'],
+ ['ou9','ou','Beauty-Termine (Nägel, Kosmetik)',0,0,0,'offen','Individuell.'],
+
+ ['ri1','ri','Eheringe (beide)',1,1000,0,'offen','Euer Rahmen bis 1.000 €. Herold: 200 bis 1.000 €.'],
+ ['ri2','ri','Gravur',0,0,0,'offen','Oft beim Juwelier inklusive.'],
+ ['ri3','ri','Brautschmuck',0,0,0,'offen','Individuell.'],
+
+ ['fo1','fo','Fotograf (ganztägig)',1,1500,0,'offen','Ø 1.656 € (Bridebook 2026). anwalt.org: 500 bis 2.000 €.'],
+ ['fo2','fo','Videograf',0,1695,0,'entfaellt','Ø 1.695 € (Bridebook 2026). Ihr habt keinen geplant, bei Bedarf Menge auf 1 und Status ändern.'],
+ ['fo3','fo','Fotobox',0,0,0,'offen','Individuell.'],
+ ['fo4','fo','Fotoalbum und Abzüge',0,0,0,'offen','Oft nicht im Fotografenpreis enthalten.'],
+
+ ['mu1','mu','DJ (befreundet, Sonderpreis)',1,1000,0,'offen','Euer vereinbarter Freundschaftspreis.'],
+ ['mu2','mu','Cousin: Live-Musik (Dankeschön)',1,75,0,'offen','Schätzwert für ein Dankeschön.'],
+ ['mu3','mu','Technik (Anlage, Licht, Mikrofone)',0,0,0,'offen','Prüfen, ob DJ oder Location sie stellt.'],
+ ['mu4','mu','Programm und Spiele',0,0,0,'offen','Photobooth, Feuerwerk, Showeinlagen.'],
+
+ ['de1','de','Blumen vom Floristen (Strauß, Ansteckblumen, Tischdeko), selbst gebunden',1,525,0,'offen','Schätzwert 400 bis 650 €. anwalt.org: 300 bis 600 € Blumenschmuck.'],
+ ['de2','de','Floristik im Full-Service',0,0,0,'entfaellt','Ihr bindet selbst. Bei Bedarf Preis eintragen.'],
+ ['de3','de','Deko-Material (Kerzen, Vasen, Stoffe, Schilder)',0,0,0,'offen','Individuell.'],
+ ['de4','de','Deko-Verleih und Mietmöbel',0,0,0,'offen','Individuell.'],
+ ['de5','de','Papeterie (Einladungen, Tisch- und Menükarten)',1,350,0,'offen','anwalt.org: 200 bis 500 €. Einladungen 3 bis 5 € je Stück (Herold).'],
+ ['de6','de','Porto',0,0,0,'offen','Gern vergessen (Sparkasse).'],
+ ['de7','de','Gastgeschenke',1,3,1,'offen','2 bis 5 € pro Person (anwalt.org).'],
+ ['de8','de','Gästebuch, Sitzplan und Schilder',0,0,0,'offen','Individuell.'],
+
+ ['or1','or','Hochzeitsplaner',0,0,0,'entfaellt','Ihr organisiert selbst.'],
+ ['or2','or','Tageskoordination',0,0,0,'offen','Optional, auch punktuelle Unterstützung am Hochzeitstag.'],
+ ['or3','or','Transport und Hochzeitsauto',1,45,0,'offen','Eigenes Auto: nur Sprit, Schätzwert.'],
+ ['or4','or','Übernachtung auswärtiger Gäste',0,0,0,'offen','Nur, wenn ihr Kontingente bezahlt.'],
+ ['or5','or','Shuttle oder Taxi',0,0,0,'offen','Individuell.'],
+ ['or6','or','Trinkgelder',0,0,0,'offen','Wird oft vergessen (Sparkasse).'],
+ ['or7','or','Überstunden der Dienstleister',0,0,0,'offen','Wird oft vergessen (Sparkasse).'],
+ ['or8','or','Kinderbetreuung',0,0,0,'offen','Wird oft vergessen (Sparkasse).'],
+ ['or9','or','Hochzeitsversicherung',0,0,0,'offen','Optional, Angebote vergleichen.'],
+ ['or10','or','Polterabend oder Junggesellenabschied',0,0,0,'offen','Meist legen die Freunde zusammen (Herold).'],
+ ['or11','or','Flitterwochen',0,0,0,'offen','Ø 3.230 € (WeddyPlace-Studie 2024 laut drweb.de). Nicht im Bridebook-Durchschnitt enthalten.']
+].map(a=>({id:a[0],cat:a[1],name:a[2],qty:a[3],price:a[4],pp:!!a[5],status:a[6],hint:a[7]}));
+
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur2=n=>(Number.isFinite(n)?n:0).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const eur0=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(Number.isFinite(n)?n:0));
+const nf=(n,d=0)=>(Number.isFinite(n)?n:0).toLocaleString('de-DE',{maximumFractionDigits:d});
+const nrm=v=>{let s=String(v??'').trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return Number.isFinite(n)?n:0};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const WEDDING=new Date(2027,6,31);
+let toastT=null;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3200)}
+
+/* ---------- Zustand ---------- */
+const KEY='obstkeller-planer-v1';
+let S={guests:130,offer:{},budget:{budget:'10000',buffer:'5',link:true,v:{},custom:[],closed:{}},room:{cur:'saal',dims:{},items:[],ppm:30,snap:true,nid:1},inv:{rows:null},plan:{tasks:null}};
+const MODS=['core','offer','budget','room','inv','plan'];
+const part=m=>m==='core'?{guests:S.guests}:S[m];
+const dirty={};let dbDocs=null,dbReady=false,saveT=null;
+function setSave(t){const e=$('saveState');if(e)e.textContent=t}
+function touch(m){dirty[m]=true;setSave('Speichert …');clearTimeout(saveT);saveT=setTimeout(flush,700)}
+async function flush(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(dbDocs&&dbReady){
+    for(const m of MODS)if(dirty[m]){try{await dbDocs[m].set({json:JSON.stringify(part(m))});dirty[m]=false}catch(e){}}
+    setSave(MODS.some(m=>dirty[m])?'Lokal gespeichert':'Gespeichert');
+  }else setSave('Lokal gespeichert');
+}
+function mergeState(src){
+  if(!src||typeof src!=='object')return;
+  if(typeof src.guests==='number')S.guests=src.guests;
+  if(src.offer)S.offer=src.offer;
+  if(src.budget)S.budget={...S.budget,...src.budget};
+  if(src.room)S.room={...S.room,...src.room};
+  if(src.inv&&Array.isArray(src.inv.rows))S.inv={rows:src.inv.rows};
+  if(src.plan&&Array.isArray(src.plan.tasks))S.plan={tasks:src.plan.tasks};
+}
+function mergeMod(m,o){
+  if(!o)return;
+  if(m==='core'){if(typeof o.guests==='number')S.guests=o.guests}
+  else if(m==='budget')S.budget={...S.budget,...o};
+  else if(m==='room')S.room={...S.room,...o};
+  else if(m==='inv'){if(Array.isArray(o.rows))S.inv={rows:o.rows}}
+  else if(m==='plan'){if(Array.isArray(o.tasks))S.plan={tasks:o.tasks}}
+  else S[m]=o;
+}
+
+/* ---------- Gästezahl (geteilt) ---------- */
+function setGuests(n,from){
+  S.guests=clamp(Math.round(n)||0,0,400);
+  if(from!=='o'&&$('o-g'))$('o-g').value=S.guests;
+  if(from!=='b'&&$('b-guests'))$('b-guests').value=S.guests;
+  calcOffer(false);updateBudget();updateHome();renderRoomCap();touch('core');
+}
+
+/* ---------- Tabs ---------- */
+function showTab(t){
+  document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+t));
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
+  try{if(location.hash!=='#'+t)location.hash=t}catch(e){}
+  window.scrollTo(0,0);
+  if(t==='home')updateHome();
+  if(t==='room'){if(!window._fit){fitZoom();window._fit=1}renderRoom()}
+  if(t==='plan')renderPlan();
+}
+
+/* =================== ANGEBOT =================== */
+const RAUM=3900,ANZ=1950,OFFER=4810;
+const SOMMER={fan:6,kuehl:1,schirm:4,truhe:1,eis:15,wanne:1,wagen:1};
+const OS=[
+ {id:'gesch',t:'Geschirr & Gläser',intro:'Pos. 3 – kompletter Bestand beider Schrankwände (Teller, Besteck, Gläser, Tassen usw.). 6 € pro Gast, Partygäste die Hälfte. Rückgabe gespült & poliert, sonst 32 €/Std.',items:[
+  {id:'geschirr',n:'Geschirr- & Gläsernutzung',d:'Pauschal pro Gast',p:'6,00 € / Gast',max:1,calc:(q,g)=>q?6*g.gaeste+3*g.party:0}]},
+ {id:'waesche',t:'Tischwäsche & Hussen',intro:'Pos. 4 – Mietpreise pro Stück, laut Materialliste „unverbindlich“, inkl. Reinigen, Bügeln, Transport. Bankettstuhl-Hussen stehen oben bei den Stühlen.',items:[
+  {id:'td13',n:'Tischdecke 1,3 × 1,3 m',d:'z. B. für Holztische 75 × 75',up:4.6,max:80},
+  {id:'td22',n:'Tischdecke 2,2 × 1,3 m',up:6.5,max:80},
+  {id:'td28',n:'Tischdecke 2,8 × 1,3 m',d:'für lange Tafeln',up:7.5,max:80},
+  {id:'tdr',n:'Tischdecke rund Ø 3,1 m',d:'für die runden Tische 1,85 m',up:9,max:13},
+  {id:'serv',n:'Stoffserviette 50 × 50 cm',up:0.9,max:200},
+  {id:'bufh',n:'Buffettheken-Husse',up:10.5,max:5},
+  {id:'sthp',n:'Premium Stehtisch-Husse',up:10,max:10},
+  {id:'sths',n:'Obstkeller Stehtisch-Stretch-Husse',up:6,max:10},
+  {id:'bth',n:'Biertisch-Husse',up:10.5,max:10},
+  {id:'bbh',n:'Bierbank-Husse',up:6.5,max:20},
+  {id:'fbg',n:'Festbank-Hussengarnitur',d:'1 Tisch + 2 Bänke',up:21.9,max:10},
+  {id:'schaumi',n:'„Schaumis“ für Bierbänke',d:'Sitzpolster',up:1.9,max:20},
+  {id:'djh',n:'DJ-Tisch-Stretchhusse (schwarz)',up:8,max:1}]},
+ {id:'raeume',t:'Zusatzräume (ab 2027)',intro:'Optional anmietbar, jeweils inkl. Reinigung (Stube & Suite auch Heizung + 5 kWh Strom).',items:[
+  {id:'stube',n:'Stube im Turm (EG, 25 m²)',d:'Kinderraum, Backstage, Ruhe- oder Stillzimmer',up:150,max:1},
+  {id:'suite',n:'Panorama Suite im Turm (OG, mit WC)',d:'„Getting Ready“-Raum, Außentreppe zur Wiese',up:150,max:1},
+  {id:'galerie',n:'Galerie im OG Saal',d:'Fotobox, Gästebuch …',up:100,max:1,warn:'Steht schon in Pos. 1 („großer + kleiner Saal, Salon, Galerie“) – vermutlich bereits enthalten, bitte bei Frau Stahl klären.'}]},
+ {id:'moebel',t:'Möbel, Garten & Theke',intro:'Inklusive sind u. a.: 40 Holztische 75 × 75, 20 Zwischenplatten, 3 Seminartische, Buffettheken, 10 Stehtische, 10 Biertischgarnituren, 20 Rattan-Korbstühle, 6 Cocktailsessel, 4 Gartenschirme, Gartenfackeln.',items:[
+  {id:'rund',n:'Runde Tische Ø 1,85 m',d:'ca. 8–10 Personen pro Tisch',up:15,max:13},
+  {id:'klapp',n:'Weiße Holz-Klappstühle',d:'auch draußen nutzbar (z. B. freie Trauung)',up:2.5,max:30},
+  {id:'vstuhl',n:'Vintage-Stühle (Set à 2)',up:10,max:1},
+  {id:'vtisch',n:'Holztisch Vintage 1,4 × 0,9 m',up:20,max:1},
+  {id:'vwagen',n:'Rollbarer Vintage-Servierwagen',up:10,max:1},
+  {id:'schirm',n:'Zusätzliche Gartenschirme',d:'4 sind inklusive; einzeln 15 €, 4er-Set 50 €',p:'15 € / 4er 50 €',max:4,calc:q=>q===4?50:15*q},
+  {id:'zapf',n:'Zapfanlage (2 × 30-l-Fässer)',d:'inkl. CO₂-Flasche & Durchlaufkühler',up:50,max:1}]},
+ {id:'deko',t:'Deko, Trauung & Technik',items:[
+  {id:'traub',n:'Traubogen Birke (inkl. Aufbau)',d:'ca. 2,5 × 1,8 m',up:50,max:1},
+  {id:'traum',n:'Traubogen Metall (inkl. Aufbau)',up:50,max:1},
+  {id:'trautisch',n:'Trautischlein (Holz)',up:15,max:1},
+  {id:'licht',n:'Lichterketten 90 m (inkl. Montage)',up:50,max:1},
+  {id:'kerz',n:'Holz-Kerzenhalter mit 4 LED-Kerzen',d:'einzeln 20 €, 2er-Set 30 €',p:'20 € / 2er 30 €',max:2,calc:q=>q===2?30:20*q},
+  {id:'leiter',n:'Holz-Vintage-Leiter mit 4 Brettern',up:20,max:1},
+  {id:'regal',n:'Weinkisten-Regale',d:'einzeln 20 €, 4er-Set 70 €',p:'20 € / 4er 70 €',max:4,calc:q=>q===4?70:20*q},
+  {id:'kiste',n:'Weinkiste einzeln',up:2.5,max:8},
+  {id:'tel',n:'Vintage-Telefontischlein',d:'z. B. für Audio-Gästebuch',up:15,max:1},
+  {id:'fotob',n:'Holzbretter-Fotoboxrückwand',d:'2 × 1,6 m',up:20,max:1},
+  {id:'buehne',n:'Bühne (6 Elemente, inkl. Auf-/Abbau)',up:50,max:1},
+  {id:'roadboy',n:'Akku-Roadboy',d:'2 Boxen, Stativ, 2 Funkmikros – gut für Reden & Trauung',up:50,max:1}]},
+ {id:'sommer',t:'Sommer, Kühlung & Feuer',intro:'Ende Juli kann es heiß werden. Das Sommerpaket (220 €) enthält 6 Ventilatoren, 1 Glastür-Kühlschrank, 4 Schirme, Eistruhe, 15 kg Eis und Zinkwanne mit Wagen – einzeln wären das 237,50 €. Ist es aktiv, werden diese Mengen unten automatisch abgezogen.',items:[
+  {id:'spaket',n:'Sommerpaket',up:220,max:1},
+  {id:'fan',n:'Standventilatoren',d:'einzeln 15 €, 6er-Set 50 € (günstigster Preis wird genommen)',p:'15 € / 6er 50 €',max:6,calc:q=>Math.min(15*q,50)},
+  {id:'kuehl',n:'Mobiler Glastür-Kühlschrank',up:50,max:2},
+  {id:'truhe',n:'Mobile Eistruhe 210 l',up:35,max:1},
+  {id:'eis',n:'Eiswürfel (kg)',d:'eigene Produktion',up:1.5,max:200,step:5},
+  {id:'wanne',n:'Zinkwanne (ca. 60 l)',up:20,max:1},
+  {id:'wagen',n:'Holz-Wagen für Zinkwanne',up:10,max:1},
+  {id:'feuer',n:'Feuerkorb draußen inkl. Holz',up:35,max:1},
+  {id:'gluehw',n:'Glühweinkocher 20 l',up:15,max:1}]},
+ {id:'ev',t:'Eventualkosten',intro:'Fallen nur an, wenn ihr sie auslöst – hier könnt ihr einen Puffer einplanen.',ev:true,items:[
+  {id:'feuershow',n:'Feuershow (z. B. brennendes Herz)',d:'Reinigungspauschale Außenbereich, vorher genehmigen lassen',up:60,max:1},
+  {id:'strom',n:'Mehrstrom über 150 kWh (kWh)',d:'0,45 €/kWh',up:0.45,max:500,step:10},
+  {id:'muell',n:'Zusätzliche Restmüllsäcke',d:'1 Sack inklusive',up:5.75,max:20},
+  {id:'reinig',n:'Nachreinigung (Stunden)',d:'falls nicht besenrein / Geschirr nicht poliert',up:32,max:20}]}
+];
+const oAll=OS.flatMap(s=>s.items.map(it=>({...it,sec:s.id,ev:!!s.ev})));
+let OFFERR={total:OFFER,nk:910,opt:0,ev:0,lines:[],gaeste:130};
+
+const stp=(id,max,val,step,lab)=>`<span class="stp"><button type="button" data-s="${id}" data-d="-1" aria-label="weniger">−</button><input type="number" inputmode="numeric" min="0" max="${max}" step="${step||1}" value="${val}" id="${id}" aria-label="${esc(lab)}"><button type="button" data-s="${id}" data-d="1" aria-label="mehr">+</button></span>`;
+const swt=(id,lab)=>`<label class="sw"><input type="checkbox" id="${id}" aria-label="${esc(lab)}"><i></i></label>`;
+
+function oRow(it){
+  const price=it.p||(eur2(it.up)+(it.max>1?' / Stk.':''));
+  const ctl=it.max===1?swt('o-q-'+it.id,it.n):stp('o-q-'+it.id,it.max,0,it.step,'Anzahl '+it.n);
+  return `<div class="lr" id="o-r-${it.id}"><div><div class="nm">${it.n}</div>${it.d?`<div class="ds">${it.d}</div>`:''}${it.warn?`<div class="alert">${it.warn}</div>`:''}<div class="ds" id="o-x-${it.id}" style="color:var(--green)"></div></div><div class="pr">${price}${it.max>1?`<br>max. ${it.max}`:''}</div><div class="ctl">${ctl}<span class="lt num" id="o-l-${it.id}"></span></div></div>`;
+}
+const sec=(t,subId,intro,body)=>`<section class="sec"><div class="sh"><h2>${t}</h2><span class="sub num" id="${subId}"></span></div>${intro?`<p class="intro">${intro}</p>`:''}<div class="lst">${body}</div></section>`;
+
+function buildOffer(){
+  const chairOpt=(val,id,title,desc,ctl,lid)=>`<div class="lr" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:start"><input type="radio" name="o-chair" id="o-ch-${val}" value="${val}"${val==='none'?' checked':''} style="width:22px;height:22px;accent-color:var(--blue);margin-top:2px"><div><label for="o-ch-${val}" class="nm">${title}</label><div class="ds">${desc}</div>${ctl?`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px" data-opt="${val}">${ctl}</div>`:''}</div><b class="num" id="${lid}"></b></div>`;
+  $('o-list').innerHTML=
+  sec('Gäste & Grundpreis','o-sub-basis','Pos. 1 und 2 sind fix im Angebot. Die Nebenkosten richten sich nach der Gästezahl (7 €/Gast, mindestens 420 €). Die Gästezahl gilt für alle Bereiche.',
+   `<div class="lr"><div><div class="nm">Gäste (Erwachsene + Kinder ab 4)</div><div class="ds">Angebot rechnet mit ca. 130 – wird mit Budget, Raumplan und Einladungen geteilt</div></div><div class="pr">7 € / Gast</div><div class="ctl">${stp('o-g',400,130,1,'Gäste')}</div></div>
+    <div class="lr"><div><div class="nm">Partygäste (kommen später dazu)</div><div class="ds">zahlen halbe NK-Pauschale (3,50 €) und halbe Geschirrpauschale</div></div><div class="pr">3,50 € / Gast</div><div class="ctl">${stp('o-pg',200,0,1,'Partygäste')}</div></div>
+    <div class="lr"><div><div class="nm">Kinder bis 3 Jahre</div><div class="ds">kostenlos – nur zur Info</div></div><div class="pr">0 €</div><div class="ctl">${stp('o-k3',50,0,1,'Kleinkinder')}</div></div>
+    <div class="lr"><div><div class="nm">Pos. 1 · Raummiete Hauptsaison</div><div class="ds">Großer + kleiner Saal, Salon, Galerie · Fr 30.07. ab 12 Uhr bis So 01.08. ca. 15 Uhr · Garten, Teeküche, Catering-Bereich</div></div><div class="pr">fix</div><div class="ctl"><span class="lt num">${eur2(RAUM)}</span></div></div>
+    <div class="lr"><div><div class="nm">Pos. 2 · Nebenkosten-Pauschale</div><div class="ds">Vor- &amp; Endreinigung, Tische/Stühle stellen, Strom (150 kWh), Wasser, Heizung, Übergabe</div></div><div class="pr" id="o-nkInfo"></div><div class="ctl"><span class="lt num" id="o-l-nk"></span></div></div>`)+
+  sec('Stühle für den Saal','o-sub-stuhl','Im Saal sind außer 20 Rattan-Korbstühlen und 6 Cocktailsesseln keine Stühle inklusive – für ~130 Gäste braucht ihr eine Lösung. Biertischgarnituren und Klappstühle sind für draußen.',
+   chairOpt('none','','Noch offen','zählt mit 0 € – nur zum Vergleichen','','o-l-none')+
+   chairOpt('bank','','Bankettstühle · 2,50 €/Stk. + Pflicht-Husse','max. 130 · Husse mit oder ohne Schleife',
+     stp('o-bq',130,130,1,'Anzahl Bankettstühle')+`<select class="field" id="o-hs" aria-label="Husse" style="width:auto"><option value="2.2">Obstkeller-Husse 2,20 €</option><option value="5.2">Premium-Husse 5,20 €</option></select>`,'o-l-bank')+
+   chairOpt('cross','','Crossback Chairs · 6,50 €/Stk.','max. 150 · Holzoptik, keine Husse nötig',
+     stp('o-cq',150,130,1,'Anzahl Crossback')+`<label class="sm" style="display:flex;gap:10px;align-items:center">${swt('o-ck','Kissen')} beiges Kissen (+1 €/Stk.)</label>`,'o-l-cross')+
+   chairOpt('own','','Eigene Stühle mitbringen','Aufwandspauschale 119 € + Miete/Transport woanders; Filzgleiter Pflicht','','o-l-own'))+
+  OS.map(s=>sec(s.t,'o-sub-'+s.id,s.intro,s.items.map(oRow).join(''))).join('')+
+  sec('Servicepersonal','o-sub-svc','Pos. 5 – Nur wenn ihr eigene Kellner/Helfer stellt (statt dem Kellnerring): dann ist eine leitende Servicekraft vom Obstkeller Pflicht, für die Kernzeit vom Beginn bis Ende Abendessen/Mitternachtssnack. Abgerechnet nach echter Dauer.',
+   `<div class="lr"><div><div class="nm">Eigenes Servicepersonal → leitende Servicekraft</div><div class="ds">32 €/Std.</div></div><div class="pr">32 € / Std.</div><div class="ctl">${swt('o-svc','Servicekraft')}</div></div>
+    <div class="lr"><div><div class="nm">Geschätzte Kernzeit (Stunden)</div><div class="ds">z. B. 15 Uhr Empfang bis 0 Uhr = 9 Std.</div></div><div class="pr"></div><div class="ctl">${stp('o-sh',16,9,1,'Stunden')}<span class="lt num" id="o-l-svc"></span></div></div>`)+
+  `<section class="sec"><div class="sh"><h2>Gut zu wissen vor der Unterschrift</h2></div>
+   <div class="alert red"><b>Stornierung:</b> Bei Rücktritt weniger als 8 Monate vor Mietbeginn kann die volle Raummiete (3.900 €) als Schadenersatz fällig werden, wenn der Termin nicht weitervermietet wird. Euer Termin ist schon jetzt weniger als 8 Monate entfernt – das Angebot erwähnt einen „Sonderpassus zur Stornierungsmöglichkeit“, der nur bei Vertragsschluss schriftlich vereinbart werden kann. Unbedingt nachfragen. Widerrufsrecht: 14 Tage nach Abschluss.</div>
+   <div class="alert"><b>Schlüssel:</b> Verlust kostet mindestens 10.000 € (Schließanlage) – prüft, ob eure Haftpflicht das abdeckt.</div>
+   <p class="mute sm" style="margin:8px 6px">Weitere Punkte: Tischstellplan 3–4 Wochen vorher abgeben · kein Konfetti/Glitzer/Reis (innen 300 € Pauschale) · draußen ab 22 Uhr keine Musik · Caterer und Getränke frei wählbar, kein Korkgeld · externe Dienstleister (Fotograf, DJ) kosten nichts extra · alle Preise brutto inkl. 19 % MwSt.</p></section>`;
+  const today=new Date();
+  $('o-expired').innerHTML=today>new Date(2026,11,27,23,59)?`<div class="alert red"><b>Optionsfrist abgelaufen:</b> Das Angebot war bis 27.12.2026 optioniert. Bitte bei Frau Stahl bestätigen lassen, dass der 31.07.2027 noch frei ist und die Konditionen gelten.</div>`:`<div class="alert"><b>Option bis 27.12.2026</b> – bis dahin ist der Termin reserviert.</div>`;
+}
+
+const oVal=id=>{const e=$('o-q-'+id);return e.type==='checkbox'?(e.checked?1:0):clamp(parseFloat(e.value)||0,0,+e.max||999)};
+const oNum=id=>Math.max(0,parseFloat($(id).value)||0);
+function calcOffer(save=true){
+  if(!$('o-g'))return;
+  const g={gaeste:oNum('o-g'),party:oNum('o-pg')};
+  const nk=Math.max(420,7*g.gaeste+3.5*g.party);
+  const sommer=oVal('spaket')===1;
+  const lines=[];let opt=0,ev=0;const sub={};
+  for(const it of oAll){
+    const q=oVal(it.id);let eff=q;
+    if(sommer&&SOMMER[it.id]!=null){eff=Math.max(0,q-SOMMER[it.id]);$('o-x-'+it.id).textContent=q?`${Math.min(q,SOMMER[it.id])} davon im Sommerpaket`:''}
+    else $('o-x-'+it.id).textContent='';
+    const c=it.calc?it.calc(eff,g):eff*it.up;
+    $('o-l-'+it.id).textContent=q?eur2(c):'';
+    $('o-r-'+it.id).classList.toggle('on',q>0);
+    sub[it.sec]=(sub[it.sec]||0)+c;
+    if(it.ev)ev+=c;else opt+=c;
+    if(q)lines.push([it.max===1?it.n:`${q} × ${it.n}`,c]);
+  }
+  const ch=document.querySelector('input[name=o-chair]:checked').value;
+  const bq=Math.min(130,oNum('o-bq')),cq=Math.min(150,oNum('o-cq'));
+  const bank=bq*(2.5+parseFloat($('o-hs').value)),cross=cq*(6.5+($('o-ck').checked?1:0));
+  $('o-l-bank').textContent=eur2(bank);$('o-l-cross').textContent=eur2(cross);$('o-l-own').textContent='119,00 €';
+  const stuhl=ch==='bank'?bank:ch==='cross'?cross:ch==='own'?119:0;
+  if(ch==='bank')lines.unshift([`${bq} Bankettstühle inkl. ${$('o-hs').value==='2.2'?'Obstkeller':'Premium'}-Husse`,bank]);
+  if(ch==='cross')lines.unshift([`${cq} Crossback Chairs${$('o-ck').checked?' mit Kissen':''}`,cross]);
+  if(ch==='own')lines.unshift(['Pauschale eigene Stühle',119]);
+  opt+=stuhl;
+  const svc=$('o-svc').checked?32*oNum('o-sh'):0;
+  $('o-l-svc').textContent=svc?eur2(svc):'';
+  if(svc)lines.push([`Leitende Servicekraft ${oNum('o-sh')} Std.`,svc]);
+  opt+=svc;
+  const tot=RAUM+nk+opt+ev;
+  $('o-l-nk').textContent=eur2(nk);
+  $('o-nkInfo').textContent=7*g.gaeste+3.5*g.party<420?'Mindestbetrag':'7 € × Gäste';
+  $('o-sub-basis').textContent=eur2(RAUM+nk);
+  $('o-sub-stuhl').textContent=stuhl?eur2(stuhl):'';
+  $('o-sub-svc').textContent=svc?eur2(svc):'';
+  for(const s of OS)$('o-sub-'+s.id).textContent=sub[s.id]?eur2(sub[s.id]):'';
+  $('o-sRaum').textContent=eur2(RAUM);$('o-sNk').textContent=eur2(nk);$('o-sOpt').textContent=eur2(opt);$('o-sEv').textContent=eur2(ev);
+  $('o-sTot').textContent=eur2(tot);$('o-hTotal').textContent=eur2(tot);
+  $('o-sMwst').textContent=eur2(tot/1.19*0.19);
+  const pp=g.gaeste+g.party;$('o-sPP').textContent=pp?eur2(tot/pp):'–';
+  $('o-sRest').textContent=eur2(tot-ANZ);
+  const d=tot-OFFER;$('o-hDiff').textContent=Math.abs(d)<.005?'entspricht der Angebotssumme (4.810 €)':`${d>0?'+':'−'}${eur2(Math.abs(d))} gegenüber Angebotssumme 4.810 €`;
+  const parts=[[RAUM,'#0a84ff','Raum'],[nk,'#5ac8fa','Nebenkosten'],[opt,'#34c759','Optionen'],[ev,'#ff9f0a','Eventual']];
+  $('o-bar').innerHTML=parts.map(([v,c])=>`<span style="width:${v/tot*100}%;background:${c}"></span>`).join('');
+  $('o-barL').textContent=parts.filter(p=>p[0]).map(p=>`${p[2]} ${Math.round(p[0]/tot*100)} %`).join(' · ');
+  const base=[['Raummiete (Pos. 1)',RAUM],[`Nebenkosten ${g.gaeste} Gäste${g.party?` + ${g.party} Partygäste`:''} (Pos. 2)`,nk]];
+  OFFERR={total:tot,nk,opt,ev,lines:[...base,...lines],gaeste:g.gaeste,chair:ch};
+  $('o-sel').innerHTML=lines.length?lines.map(([n,c])=>`<div><span>${esc(n)}</span><span class="num">${eur2(c)}</span></div>`).join(''):'<p class="mute xs">Noch keine Optionen gewählt.</p>';
+  if(save){
+    const o={};document.querySelectorAll('#o-list input,#o-list select').forEach(e=>{if(e.id&&e.id!=='o-g')o[e.id]=e.type==='checkbox'||e.type==='radio'?e.checked:e.value});
+    S.offer=o;touch('offer');
+  }
+  if(typeof updateBudget==='function'&&$('b-kpis')&&$('b-kpis').children.length)updateBudget(false);
+  if(typeof updateHome==='function')updateHome();
+}
+function applyOffer(){
+  document.querySelectorAll('#o-list input,#o-list select').forEach(e=>{
+    const v=S.offer[e.id];if(v==null||e.id==='o-g')return;
+    if(e.type==='checkbox'||e.type==='radio')e.checked=!!v;else e.value=v;
+  });
+  $('o-g').value=S.guests;
+  calcOffer(false);
+}
+function bindOffer(){
+  const L=$('o-list');
+  L.addEventListener('input',e=>{
+    if(e.target.id==='o-g'){setGuests(parseFloat(e.target.value)||0,'o');calcOffer();return}
+    const opt=e.target.closest('[data-opt]');if(opt){const r=$('o-ch-'+opt.dataset.opt);if(r)r.checked=true}
+    calcOffer();
+  });
+  L.addEventListener('change',e=>{const opt=e.target.closest('[data-opt]');if(opt){const r=$('o-ch-'+opt.dataset.opt);if(r)r.checked=true}calcOffer()});
+  L.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-s]');if(!b)return;
+    const inp=$(b.dataset.s);const st=+inp.step||1,mx=+inp.max||999;
+    inp.value=clamp((parseFloat(inp.value)||0)+(+b.dataset.d)*st,0,mx);
+    inp.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  $('o-reset').onclick=()=>{
+    L.querySelectorAll('input,select').forEach(e=>{if(e.id==='o-g')return;
+      if(e.type==='checkbox')e.checked=false;else if(e.type==='radio')e.checked=e.id==='o-ch-none';else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.defaultValue});
+    calcOffer();
+  };
+  $('o-copy').onclick=async()=>{
+    const t=['Auswahl Hochzeit Alter Obstkeller, 31.07.2027',...OFFERR.lines.map(([n,c])=>`- ${n}: ${eur2(c)}`),`Gesamt brutto: ${eur2(OFFERR.total)}`].join('\n');
+    try{await navigator.clipboard.writeText(t);$('o-copyMsg').textContent='In die Zwischenablage kopiert.'}catch(e){$('o-copyMsg').textContent='Kopieren nicht möglich – Liste unten markieren.'}
+  };
+}
+
+/* =================== BUDGET =================== */
+const LINK_HINT={lo3:'Im Obstkeller-Angebot in den Nebenkosten (Pos. 2) enthalten: Vor- und Endreinigung.',lo4:'Mietartikel und Stühle stehen im Angebotsrechner und sind in der Location-Zeile bereits enthalten.',lo5:'Im Obstkeller-Angebot in den Nebenkosten (Pos. 2) enthalten: Strom bis 150 kWh, Wasser, Heizung.'};
+const bMerged=it=>({...it,...(S.budget.v[it.id]||{})});
+const bLinked=it=>it.id==='lo1'&&S.budget.link;
+const bAll=()=>ITEMS.concat(S.budget.custom);
+function bCalc(it){
+  const m=bMerged(it);
+  let q=it.pp?S.guests:nrm(m.qty);
+  let price=nrm(m.price);
+  if(bLinked(it)){q=1;price=OFFERR.total}
+  const planned=q*price,off=m.status==='entfaellt';
+  const a=String(m.actual??'').trim();
+  const current=off?0:(a!==''?nrm(a):planned);
+  const paid=nrm(m.paid);
+  return{m,q,price,planned,current,paid,open:off?0:current-paid,off};
+}
+const bField=(it,f,ph)=>{const m=bMerged(it);return `<input class="field" inputmode="decimal" autocomplete="off" data-id="${it.id}" data-f="${f}" id="b-i-${it.id}-${f}" value="${esc(m[f]??'')}" placeholder="${ph||''}" aria-label="${esc(it.name)}: ${f}">`};
+function bRow(it){
+  const m=bMerged(it),custom=it.id.startsWith('c'),linked=bLinked(it);
+  const name=custom?`<input class="field" style="text-align:left" data-id="${it.id}" data-f="name" id="b-i-${it.id}-name" value="${esc(it.name)}" placeholder="Bezeichnung" aria-label="Bezeichnung">`
+    :`<div>${linked?'Alter Obstkeller – Miete, Nebenkosten &amp; gewählte Optionen':esc(it.name)}</div>`;
+  const hint=linked?'Automatisch aus dem Tab „Angebot“ (aktuelle Gesamtsumme). Ausschalten oben mit „Location aus Angebot übernehmen“.':(S.budget.link&&LINK_HINT[it.id])||it.hint;
+  const qty=it.pp?`<input class="field" readonly tabindex="-1" value="${S.guests}" aria-label="Menge: Gäste">`:linked?`<input class="field" readonly tabindex="-1" value="1" aria-label="Menge">`:bField(it,'qty');
+  const price=linked?`<input class="field" readonly tabindex="-1" id="b-i-${it.id}-price" value="" aria-label="Preis aus Angebot">`:bField(it,'price');
+  return `<div class="brow" id="b-row-${it.id}">
+   <div class="nm">${name}${hint?`<div class="hint">${esc(hint)}</div>`:''}</div>
+   <div data-l="${it.pp?'Menge (Gäste)':'Menge'}">${qty}</div>
+   <div data-l="Einzelpreis">${price}</div>
+   <div class="calc" data-l="Geplant" id="b-pl-${it.id}"></div>
+   <div data-l="Tatsächlich">${bField(it,'actual','–')}</div>
+   <div data-l="Bezahlt">${bField(it,'paid','–')}</div>
+   <div data-l="Status"><select class="field" data-id="${it.id}" data-f="status" aria-label="Status ${esc(it.name)}">${STATUS.map(s=>`<option value="${s[0]}"${m.status===s[0]?' selected':''}>${s[1]}</option>`).join('')}</select></div>
+   <div class="x">${custom?`<button class="del" data-del="${it.id}" aria-label="Posten löschen">×</button>`:''}</div></div>`;
+}
+function buildBudget(){
+  const B=S.budget;
+  $('b-budget').value=B.budget;$('b-guests').value=S.guests;$('b-buffer').value=B.buffer;$('b-link').checked=!!B.link;
+  $('b-sections').innerHTML=CATS.map(c=>`<details class="cat" id="b-cat-${c.id}" style="--h:${c.h}"${B.closed[c.id]?'':' open'} data-cat="${c.id}">
+   <summary><span class="dot" style="background:hsl(${c.h} 70% 50%)"></span><b>${c.name}</b><span class="xs mute" id="b-cs-${c.id}"></span><b class="num" id="b-ct-${c.id}"></b><span class="chev"></span></summary>
+   <div class="hdr"><span>Posten</span><span style="text-align:right">Menge</span><span style="text-align:right">Preis €</span><span style="text-align:right">Geplant</span><span style="text-align:right">Tatsächlich</span><span style="text-align:right">Bezahlt</span><span>Status</span><span></span></div>
+   ${bAll().filter(x=>x.cat===c.id).map(bRow).join('')}
+   <div class="add"><button class="btn sm" data-add="${c.id}">+ Eigenen Posten hinzufügen</button></div></details>`).join('');
+  updateBudget(false);
+}
+let bT={};
+function updateBudget(save=true){
+  if(!$('b-sections')||!$('b-sections').children.length)return;
+  const B=S.budget,T={};for(const c of CATS)T[c.id]={planned:0,current:0,paid:0,open:0};
+  for(const it of bAll()){
+    const r=bCalc(it),t=T[it.cat];if(!t)continue;
+    t.planned+=r.planned;t.current+=r.current;t.paid+=r.paid;t.open+=r.open;
+    const pl=$('b-pl-'+it.id);if(pl)pl.textContent=eur0(r.planned);
+    const row=$('b-row-'+it.id);if(row)row.classList.toggle('off',r.off);
+    if(bLinked(it)){const e=$('b-i-lo1-price');if(e&&document.activeElement!==e)e.value=nf(OFFERR.total,2)}
+  }
+  let cur=0,paid=0,open=0,plan=0;
+  for(const c of CATS){const t=T[c.id];cur+=t.current;paid+=t.paid;open+=t.open;plan+=t.planned;
+    $('b-ct-'+c.id).textContent=eur0(t.current);$('b-cs-'+c.id).textContent=t.paid?`bezahlt ${eur0(t.paid)}`:''}
+  const buf=cur*nrm(B.buffer)/100,fc=cur+buf,budget=nrm(B.budget),gap=budget-fc;
+  $('b-kpis').innerHTML=
+   `<div class="kpi"><span class="k">Geplant</span><span class="v">${eur0(plan)}</span><span class="s">Menge × Preis</span></div>
+    <div class="kpi"><span class="k">Voraussichtlich</span><span class="v">${eur0(cur)}</span><span class="s">mit Puffer ${eur0(fc)}</span></div>
+    <div class="kpi"><span class="k">Bezahlt</span><span class="v blue">${eur0(paid)}</span><span class="s">${cur?Math.round(paid/cur*100):0} % der Kosten</span></div>
+    <div class="kpi"><span class="k">Noch offen</span><span class="v">${eur0(Math.max(0,open))}</span><span class="s">zu zahlen</span></div>
+    <div class="kpi"><span class="k">${gap>=0?'Unter dem Ziel':'Über dem Ziel'}</span><span class="v ${gap>=0?'good':'bad'}">${gap>=0?'+ ':'− '}${eur0(Math.abs(gap))}</span><span class="s">Ziel ${eur0(budget)}</span></div>`;
+  const scale=Math.max(budget,fc,1);
+  $('b-fill').style.width=Math.min(100,fc/scale*100)+'%';$('b-fill').style.background=gap>=0?'var(--blue)':'var(--red)';
+  $('b-mark').style.left=(budget/scale*100)+'%';
+  $('b-meterL').textContent=`Prognose ${eur0(fc)} von Ziel ${eur0(budget)} (Strich)`;
+  const mx=Math.max(1,...CATS.map(c=>T[c.id].current));
+  $('b-cats').innerHTML=CATS.map(c=>`<a href="#" data-goto="${c.id}"><i style="background:hsl(${c.h} 70% 50%)"></i><span>${c.name}</span><b class="num">${eur0(T[c.id].current)}</b><div class="b"><span style="width:${T[c.id].current/mx*100}%;background:hsl(${c.h} 70% 50%)"></span></div></a>`).join('');
+  S._bs={cur,fc,paid,open,budget,gap,plan};
+  if(save)touch('budget');
+  if(typeof updateHome==='function')updateHome();
+}
+function bindBudget(){
+  const B=S.budget;
+  $('b-budget').addEventListener('input',e=>{B.budget=e.target.value;updateBudget()});
+  $('b-buffer').addEventListener('input',e=>{B.buffer=e.target.value;updateBudget()});
+  $('b-guests').addEventListener('input',e=>{setGuests(nrm(e.target.value),'b')});
+  $('b-link').addEventListener('change',e=>{S.budget.link=e.target.checked;buildBudget();touch('budget')});
+  const box=$('b-sections');
+  box.addEventListener('input',e=>{
+    const t=e.target,id=t.dataset.id,f=t.dataset.f;if(!id)return;
+    const cu=S.budget.custom.find(x=>x.id===id);
+    if(cu&&f==='name')cu.name=t.value;else{S.budget.v[id]={...(S.budget.v[id]||{}),[f]:t.value}}
+    updateBudget();
+  });
+  box.addEventListener('click',e=>{
+    const d=e.target.closest('[data-del]');
+    if(d){S.budget.custom=S.budget.custom.filter(x=>x.id!==d.dataset.del);delete S.budget.v[d.dataset.del];buildBudget();touch('budget');return}
+    const a=e.target.closest('[data-add]');
+    if(a){const id='c'+Date.now().toString(36);S.budget.custom.push({id,cat:a.dataset.add,name:'',qty:1,price:0,pp:false,status:'offen',hint:''});buildBudget();touch('budget');const f=$('b-i-'+id+'-name');if(f)f.focus()}
+  });
+  box.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.cat){S.budget.closed[d.dataset.cat]=!d.open}},true);
+  $('b-cats').addEventListener('click',e=>{const a=e.target.closest('[data-goto]');if(!a)return;e.preventDefault();const d=$('b-cat-'+a.dataset.goto);d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})});
+  $('b-csv').onclick=()=>{
+    const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+    const rows=[['Kategorie','Posten','Menge','Einzelpreis','Geplant','Tatsächlich','Bezahlt','Status'].map(q).join(';')];
+    for(const c of CATS)for(const it of bAll().filter(x=>x.cat===c.id)){const r=bCalc(it);rows.push([c.name,it.name,r.q,r.price,r.planned.toFixed(2),r.current.toFixed(2),r.paid.toFixed(2),STATUS.find(s=>s[0]===r.m.status)[1]].map(q).join(';'))}
+    const ta=$('b-csvta');ta.value=rows.join('\n');ta.hidden=false;ta.select();
+    try{navigator.clipboard.writeText(ta.value).then(()=>toast('CSV kopiert'),()=>{})}catch(e){}
+  };
+  $('b-reset').onclick=()=>{
+    if($('b-reset').dataset.arm!=='1'){$('b-reset').dataset.arm='1';$('b-reset').textContent='Wirklich zurücksetzen?';setTimeout(()=>{$('b-reset').dataset.arm='';$('b-reset').textContent='Zurücksetzen'},3000);return}
+    $('b-reset').dataset.arm='';$('b-reset').textContent='Zurücksetzen';
+    S.budget={...S.budget,v:{},custom:[]};buildBudget();touch('budget');toast('Budget zurückgesetzt');
+  };
+}
+
+/* =================== RAUMPLAN =================== */
+const ROOMS=[
+ {id:'saal',n:'Großer Saal',a:350,w:25,h:14,d:'Hauptsaal, barrierefrei, mit Kaminofen. Fläche 350 m² laut Beschreibung – Länge × Breite sind angenommen.'},
+ {id:'klein',n:'Kleiner Saal',a:50,w:10,h:5,d:'Weiterer Raum auf Saalebene (ca. 50 m²) – z. B. Kinder-, Ruhe- oder Besprechungsraum.'},
+ {id:'salon',n:'Salon',a:100,w:12.5,h:8,d:'Direkt an den Saal angrenzend (ca. 100 m²) – laut Beschreibung als Buffet- oder Essensraum nutzbar.'},
+ {id:'galerie',n:'Galerie (OG)',a:80,w:16,h:5,d:'Empore mit Blick in den Saal (ca. 80 m²) – für Fotobox, Gästebuch, Lounge. Nicht für große Tische gedacht.'},
+ {id:'terrasse',n:'Terrasse',a:80,w:10,h:8,d:'Außenbereich (ca. 80 m²). Draußen ab 22 Uhr keine Musik.'},
+ {id:'garten',n:'Apfelbaumwiese',a:3000,w:40,h:25,d:'Garten (ca. 3.000 m²) – hier ein Ausschnitt von 40 × 25 m, z. B. für freie Trauung oder Sektempfang.'}
+];
+const TY={
+ rund:{n:'Runder Tisch',s:'Ø 1,85 m · 10 Plätze'},
+ tafel:{n:'Tafel (Holztische)',s:'75 × 75 cm · 8 Stück'},
+ reihen:{n:'Stuhlreihen',s:'Trauung · 5 × 8'},
+ buffet:{n:'Buffettheke',s:'2,0 × 0,8 m'},
+ steh:{n:'Stehtisch',s:'Ø 0,8 m'},
+ bier:{n:'Biertischgarnitur',s:'2,2 m · 8 Plätze'},
+ cocktail:{n:'Cocktailsessel',s:'Lounge'},
+ buehne:{n:'Bühne',s:'4 × 3 m · 6 Elemente'},
+ tanz:{n:'Tanzfläche',s:'5 × 5 m'},
+ dj:{n:'DJ-Pult',s:'2 × 0,8 m'},
+ mark:{n:'Markierung',s:'Eingang, Kamin …'}
+};
+const RDEF={buffet:[2,.8],buehne:[4,3],tanz:[5,5],dj:[2,.8]};
+let selId=null,drag=null,hist=[];
+const roomOf=id=>ROOMS.find(r=>r.id===id)||ROOMS[0];
+const dimsOf=id=>{const r=roomOf(id),d=S.room.dims[id]||{};return{w:d.w||r.w,h:d.h||r.h}};
+const rItems=()=>S.room.items;
+const seatsOf=it=>({rund:()=>it.n,tafel:()=>2*Math.floor(it.pcs*.75/.65),bier:()=>8,reihen:()=>it.rows*it.cols,cocktail:()=>1}[it.type]||(()=>0))();
+function fp(it){
+  let w,h;
+  switch(it.type){
+    case 'rund':w=h=it.n>0?2.9:1.85;break;
+    case 'tafel':w=it.pcs*.75+.1;h=1.95;break;
+    case 'reihen':w=it.cols*.5;h=it.rows*.55;break;
+    case 'steh':case 'cocktail':w=h=.8;break;
+    case 'bier':w=2.2;h=1.6;break;
+    case 'mark':w=1.4;h=.6;break;
+    default:w=it.w||RDEF[it.type][0];h=it.h||RDEF[it.type][1];
+  }
+  return it.rot===90?{w:h,h:w}:{w,h};
+}
+function mkItem(type,room,x,y){
+  const it={id:'i'+(S.room.nid++),room,type,x,y,rot:0,name:''};
+  if(type==='rund')it.n=10;
+  if(type==='tafel')it.pcs=8;
+  if(type==='reihen'){it.rows=8;it.cols=5}
+  if(RDEF[type]){it.w=RDEF[type][0];it.h=RDEF[type][1]}
+  const cnt=rItems().filter(i=>i.type===type).length+1;
+  it.name={rund:'Tisch ',tafel:'Tafel ',reihen:'Trauung',buffet:'Buffet ',steh:'S',bier:'Bier ',cocktail:'Sessel',buehne:'Bühne',tanz:'Tanzfläche',dj:'DJ',mark:'Eingang'}[type]+(['rund','tafel','buffet','bier'].includes(type)?cnt:'');
+  return it;
+}
+const pushHist=()=>{hist.push(JSON.stringify(S.room.items));if(hist.length>40)hist.shift()};
+function overlaps(list){
+  const bad=new Set(),a=list.filter(i=>i.type!=='mark');
+  for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+    const p=a[i],q=a[j],fa=fp(p),fb=fp(q);
+    if(Math.abs(p.x-q.x)<(fa.w+fb.w)/2-.05&&Math.abs(p.y-q.y)<(fa.h+fb.h)/2-.05){bad.add(p.id);bad.add(q.id)}
+  }
+  return bad;
+}
+const TX=(x,y,sz,t,o={})=>`<g transform="translate(${f2(x)} ${f2(y)}) rotate(${o.rot||0}) scale(.01)"><text x="0" y="0" text-anchor="${o.a||'middle'}" dominant-baseline="central" font-size="${Math.round(sz*100)}" font-weight="${o.w||600}" fill="${o.fill||'var(--ink)'}">${esc(t)}</text></g>`;
+const f2=n=>(+n).toFixed(3).replace(/\.?0+$/,'');
+function itemSvg(it,bad){
+  const f=fp(it),sel=it.id===selId,tr=`translate(${f2(it.x)} ${f2(it.y)})`;
+  let g='';const lab=(t,y=0,s=.3,w=600)=>TX(0,y,s,t,{w,rot:-(it.rot||0)});
+  const chair=(x,y,a=0)=>`<rect x="${f2(x-.2)}" y="${f2(y-.2)}" width=".4" height=".4" rx=".1" fill="var(--chair)" ${a?`transform="rotate(${a} ${f2(x)} ${f2(y)})"`:''}/>`;
+  if(it.type==='rund'){
+    g+=`<circle r=".925" fill="var(--tab)" stroke="var(--tabs)" stroke-width=".05"/>`;
+    for(let i=0;i<it.n;i++){const a=i/it.n*Math.PI*2-Math.PI/2;g+=`<circle cx="${f2(Math.cos(a)*1.225)}" cy="${f2(Math.sin(a)*1.225)}" r=".2" fill="var(--chair)"/>`}
+    g+=lab(it.name,-.17,.4)+lab(it.n+' Plätze',.25,.3,400);
+  }else if(it.type==='tafel'){
+    const L=it.pcs*.75,k=Math.floor(L/.65);
+    g+=`<rect x="${f2(-L/2)}" y="-.375" width="${f2(L)}" height=".75" fill="var(--tab)" stroke="var(--tabs)" stroke-width=".05"/>`;
+    for(let i=1;i<it.pcs;i++)g+=`<line x1="${f2(-L/2+i*.75)}" x2="${f2(-L/2+i*.75)}" y1="-.375" y2=".375" stroke="var(--tabs)" stroke-width=".02"/>`;
+    for(let i=0;i<k;i++){const x=-L/2+L/k*(i+.5);g+=chair(x,-.65)+chair(x,.65)}
+    g+=lab(it.name,0,.36);
+  }else if(it.type==='reihen'){
+    for(let r=0;r<it.rows;r++)for(let c=0;c<it.cols;c++)g+=chair(-it.cols*.25+.25+c*.5,-it.rows*.275+.275+r*.55);
+  }else if(it.type==='bier'){
+    g+=`<rect x="-1.1" y="-.25" width="2.2" height=".5" fill="var(--tab)" stroke="var(--tabs)" stroke-width=".04"/><rect x="-1.1" y="-.62" width="2.2" height=".28" rx=".06" fill="var(--chair)"/><rect x="-1.1" y=".34" width="2.2" height=".28" rx=".06" fill="var(--chair)"/>`+lab(it.name,0,.3);
+  }else if(it.type==='steh'){g+=`<circle r=".4" fill="var(--tab)" stroke="var(--tabs)" stroke-width=".04"/>`+lab('S',0,.36)}
+  else if(it.type==='cocktail'){g+=`<circle r=".36" fill="#7da7d9" opacity=".75"/>`}
+  else if(it.type==='mark'){g+=`<rect x="-.7" y="-.3" width="1.4" height=".6" rx=".15" fill="var(--blue-t)" stroke="var(--blue)" stroke-width=".04"/>`+TX(0,0,.32,it.name,{fill:'var(--blue)',rot:-(it.rot||0)})}
+  else{
+    const fill={buffet:'#d9c9a3',buehne:'var(--tabs)',tanz:'rgba(10,132,255,.14)',dj:'#555'}[it.type];
+    g+=`<rect x="${f2(-it.w/2)}" y="${f2(-it.h/2)}" width="${f2(it.w)}" height="${f2(it.h)}" rx=".08" fill="${fill}" stroke="var(--tabs)" stroke-width=".05" ${it.type==='tanz'?'stroke-dasharray=".2 .15"':''} ${it.type==='buehne'?'opacity=".7"':''}/>`;
+    g+=TX(0,0,.4,it.name,{fill:it.type==='dj'?'#fff':'var(--ink)',rot:-(it.rot||0)});
+  }
+  const hit=`<rect x="${f2(-fpRaw(it).w/2)}" y="${f2(-fpRaw(it).h/2)}" width="${f2(fpRaw(it).w)}" height="${f2(fpRaw(it).h)}" fill="transparent"/>`;
+  const outline=(sel||bad)?`<rect x="${f2(-f.w/2-.05)}" y="${f2(-f.h/2-.05)}" width="${f2(f.w+.1)}" height="${f2(f.h+.1)}" rx=".15" fill="none" stroke="${bad?'var(--red)':'var(--blue)'}" stroke-width=".07" ${bad&&!sel?'':'stroke-dasharray=".25 .15"'} transform="rotate(${-(it.rot||0)})"/>`:'';
+  return `<g class="it" data-id="${it.id}" transform="${tr} rotate(${it.rot||0})">${hit}${g}${outline}</g>`;
+}
+const fpRaw=it=>{const s={...it,rot:0};return fp(s)};
+function renderRoom(){
+  const svg=$('rsvg');if(!svg)return;
+  const cur=S.room.cur,{w:W,h:H}=dimsOf(cur),P=.8;
+  const list=rItems().filter(i=>i.room===cur),bad=overlaps(list);
+  let grid='';
+  for(let x=0;x<=W+1e-6;x++)grid+=`<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="var(--grid)" stroke-width="${x%5===0?.04:.015}"/>`;
+  for(let y=0;y<=H+1e-6;y++)grid+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="${y%5===0?.04:.015}"/>`;
+  svg.setAttribute('viewBox',`${-P} ${-P} ${W+2*P} ${H+2*P}`);
+  svg.setAttribute('width',Math.round((W+2*P)*S.room.ppm));svg.setAttribute('height',Math.round((H+2*P)*S.room.ppm));
+  svg.innerHTML=`<rect x="0" y="0" width="${W}" height="${H}" fill="var(--floor)"/>${grid}<rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="var(--wall)" stroke-width=".16"/>
+   ${TX(W/2,-.4,.5,nf(W,1)+' m',{fill:'var(--mute)',w:500})}${TX(-.4,H/2,.5,nf(H,1)+' m',{fill:'var(--mute)',w:500,rot:-90})}`+
+   list.map(i=>itemSvg(i,bad.has(i.id))).join('');
+  const r=roomOf(cur);
+  $('r-title').textContent=r.n;$('r-w').value=nf(W,2);$('r-h').value=nf(H,2);
+  $('r-area').textContent=`${nf(W*H,0)} m² (Angabe ${nf(r.a)} m²)`;
+  $('r-note').innerHTML=`<b>${esc(r.n)}:</b> ${esc(r.d)} Nicht im Plan: Stube im Turm (EG, 25 m²) und Panorama Suite im Turm (OG) – als Zusatzräume buchbar. Eingang, Treppe und Kaminofen bitte als Markierung setzen.`;
+  $('r-rooms').innerHTML=ROOMS.map(x=>{const seats=rItems().filter(i=>i.room===x.id).reduce((a,i)=>a+seatsOf(i),0);const d=dimsOf(x.id);return `<button class="rchip" data-room="${x.id}" aria-pressed="${x.id===cur}"><b>${esc(x.n)}</b><span>${nf(d.w*d.h)} m²</span> ${seats?`<span class="sc">· ${seats} Plätze</span>`:''}</button>`}).join('');
+  renderInsp();renderRoomCap();
+}
+function renderInsp(){
+  const it=rItems().find(i=>i.id===selId),box=$('r-insp');
+  if(!it){box.innerHTML=`<h3>Auswahl</h3><p class="mute sm" style="margin-top:6px">Tippt einen Tisch im Plan an, um Name, Plätze und Größe zu ändern. Neue Möbel fügt ihr unten unter „Hinzufügen“ hinzu oder startet mit einer Vorlage.</p>`;return}
+  const fld=(k,lab,v,extra='')=>`<div><label for="ri-${k}">${lab}</label><input class="field" id="ri-${k}" data-k="${k}" value="${esc(v)}" inputmode="decimal" autocomplete="off" ${extra}></div>`;
+  let h=`<h3>${esc(TY[it.type].n)}</h3><label for="ri-name">Name</label><input class="field" id="ri-name" data-k="name" value="${esc(it.name)}" autocomplete="off">`;
+  const two=[];
+  if(it.type==='rund')two.push(fld('n','Plätze',it.n));
+  if(it.type==='tafel')two.push(fld('pcs','Holztische (à 75 cm)',it.pcs));
+  if(it.type==='reihen'){two.push(fld('rows','Reihen',it.rows));two.push(fld('cols','Stühle je Reihe',it.cols))}
+  if(RDEF[it.type]){two.push(fld('w','Breite (m)',nf(it.w,2)));two.push(fld('h','Tiefe (m)',nf(it.h,2)))}
+  if(two.length)h+=`<div class="two">${two.join('')}</div>`;
+  const s=seatsOf(it);
+  h+=`<p class="mute sm" style="margin-top:10px">${s?`<b>${s}</b> Sitzplätze · `:''}Position ${nf(it.x,2)} / ${nf(it.y,2)} m</p>
+   <div class="btns" style="margin-top:12px">${it.type!=='rund'&&it.type!=='steh'&&it.type!=='cocktail'?`<button class="btn sm" data-act="rot">Drehen</button>`:''}<button class="btn sm" data-act="dup">Duplizieren</button><button class="btn sm d" data-act="del">Löschen</button></div>`;
+  box.innerHTML=h;
+}
+function roomInv(){
+  const L=rItems(),c={rund:0,tafelPcs:0,steh:0,bier:0,cocktail:0,buffet:0,buehne:0,dinner:0,cer:0,tafel:0};
+  for(const i of L){
+    if(i.type==='rund')c.rund++;if(i.type==='tafel'){c.tafelPcs+=i.pcs;c.tafel++}
+    if(i.type==='steh')c.steh++;if(i.type==='bier')c.bier++;if(i.type==='cocktail')c.cocktail++;if(i.type==='buffet')c.buffet++;if(i.type==='buehne')c.buehne++;
+    if(['rund','tafel','bier'].includes(i.type))c.dinner+=seatsOf(i);
+    if(i.type==='reihen')c.cer+=seatsOf(i);
+  }
+  c.bad=[...new Set(ROOMS.flatMap(r=>[...overlaps(L.filter(i=>i.room===r.id))]))].length;
+  return c;
+}
+function renderRoomCap(){
+  const box=$('r-cap');if(!box)return;
+  const c=roomInv(),G=S.guests;
+  const pill=(ok,t)=>`<span class="pill ${ok?'green':'orange'}">${t}</span>`;
+  const row=(l,v,p)=>`<div class="cap"><span>${l}</span><span style="display:flex;gap:8px;align-items:center"><b class="num">${v}</b>${p||''}</span></div>`;
+  const need=Math.max(0,c.dinner-20);
+  box.innerHTML=`<h3 style="margin-bottom:6px">Kapazität &amp; Mietartikel</h3>
+   ${row('Sitzplätze Essen',`${c.dinner} / ${G} Gäste`,c.dinner>=G?pill(1,'reicht'):pill(0,`${G-c.dinner} fehlen`))}
+   ${c.dinner>150?row('Obstkeller-Maximum','150 sitzend',`<span class="pill red">${c.dinner-150} zu viel</span>`):''}
+   ${row('Sitzplätze Trauung',c.cer,c.cer?(c.cer>=G?pill(1,'reicht'):pill(0,`${G-c.cer} fehlen`)):'')}
+   ${row('Runde Tische (Miete 15 €)',`${c.rund} / 13`,c.rund>13?'<span class="pill red">max. 13</span>':'')}
+   ${row('Holztische 75 × 75 (40 inkl.)',`${c.tafelPcs} / 40`,c.tafelPcs>40?'<span class="pill red">zu viele</span>':'')}
+   ${row('Stehtische (10 inkl.)',`${c.steh} / 10`,c.steh>10?'<span class="pill red">zu viele</span>':'')}
+   ${row('Biertischgarnituren (10 inkl.)',`${c.bier} / 10`,c.bier>10?'<span class="pill red">zu viele</span>':'')}
+   ${row('Cocktailsessel (6 inkl.)',`${c.cocktail} / 6`,c.cocktail>6?'<span class="pill red">zu viele</span>':'')}
+   ${row('Buffettheken',c.buffet)}
+   ${row('Überschneidungen',c.bad,c.bad?'<span class="pill red">prüfen</span>':'<span class="pill green">keine</span>')}
+   ${row('Mietstühle nötig',need,'<span class="mute xs">abzgl. 20 Korbstühle</span>')}
+   <button class="btn p" id="r-push" style="width:100%;margin-top:12px">In Angebotsrechner übernehmen</button>
+   <p class="mute xs" style="margin-top:8px">Überträgt runde Tische, Tischdecken, Stühle und Bühne. Tischstellplan beim Obstkeller bis ca. <b>03.07.2027</b> abgeben (3–4 Wochen vorher).</p>`;
+  $('r-push').onclick=pushToOffer;
+}
+function pushToOffer(){
+  const c=roomInv(),set=(id,v)=>{const e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=!!v;else e.value=v};
+  const parts=[];
+  if(c.rund){set('o-q-rund',Math.min(13,c.rund));set('o-q-tdr',Math.min(13,c.rund));parts.push(`${Math.min(13,c.rund)} runde Tische + Tischdecken`)}
+  const need=Math.max(0,c.dinner-20);
+  if(need){
+    if($('o-ch-cross').checked||OFFERR.chair==='cross'){$('o-ch-cross').checked=true;set('o-cq',Math.min(150,need))}
+    else{$('o-ch-bank').checked=true;set('o-bq',Math.min(130,need))}
+    parts.push(`${need} Stühle`);
+  }
+  if(c.buehne){set('o-q-buehne',1);parts.push('Bühne')}
+  calcOffer();
+  toast(parts.length?`Ins Angebot übernommen: ${parts.join(', ')}`:'Noch nichts im Plan zu übernehmen');
+}
+function selectIt(id){selId=id;renderRoom()}
+function svgPt(e){const svg=$('rsvg'),p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+const snapV=v=>S.room.snap?Math.round(v*4)/4:Math.round(v*100)/100;
+function clampIt(it){const{w:W,h:H}=dimsOf(it.room),f=fp(it);it.x=snapV(clamp(it.x,f.w/2,Math.max(f.w/2,W-f.w/2)));it.y=snapV(clamp(it.y,f.h/2,Math.max(f.h/2,H-f.h/2)))}
+function addItem(type){
+  pushHist();
+  const{w:W,h:H}=dimsOf(S.room.cur),n=rItems().filter(i=>i.room===S.room.cur).length;
+  const it=mkItem(type,S.room.cur,W/2+(n%5)*.5,H/2+(n%5)*.5);clampIt(it);
+  S.room.items.push(it);selId=it.id;renderRoom();touch('room');
+}
+function bindRoom(){
+  $('r-pal').innerHTML=Object.entries(TY).map(([k,t])=>`<button data-add="${k}"><span>${t.n}</span><small>${t.s}</small></button>`).join('');
+  $('r-presets').innerHTML=`<button class="btn" data-pre="round">Runde Tische für alle Gäste</button><button class="btn" data-pre="cer">Trauung mit Stuhlreihen</button><button class="btn d" data-pre="clear">Raum leeren</button>`;
+  $('r-pal').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addItem(b.dataset.add)});
+  $('r-presets').addEventListener('click',e=>{const b=e.target.closest('[data-pre]');if(b)preset(b.dataset.pre)});
+  $('r-rooms').addEventListener('click',e=>{const b=e.target.closest('[data-room]');if(!b)return;S.room.cur=b.dataset.room;selId=null;fitZoom();renderRoom();touch('room')});
+  $('r-zoom').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;S.room.ppm=clamp(S.room.ppm+(+b.dataset.z),10,70);renderRoom();touch('room')});
+  $('r-snap').checked=!!S.room.snap;$('r-snap').addEventListener('change',e=>{S.room.snap=e.target.checked;touch('room')});
+  $('r-undo').onclick=()=>{if(!hist.length){toast('Nichts zum Rückgängigmachen');return}S.room.items=JSON.parse(hist.pop());if(!S.room.items.find(i=>i.id===selId))selId=null;renderRoom();touch('room')};
+  for(const k of['w','h'])$('r-'+k).addEventListener('input',e=>{const v=nrm(e.target.value);if(v<2||v>120)return;S.room.dims[S.room.cur]={...dimsOf(S.room.cur),[k]:v};renderRoomLight();touch('room')});
+  const svg=$('rsvg');
+  svg.addEventListener('pointerdown',e=>{
+    const g=e.target.closest('.it');
+    if(!g){if(selId){selId=null;renderRoom()}return}
+    const it=rItems().find(i=>i.id===g.dataset.id);if(!it)return;
+    const p=svgPt(e);drag={id:it.id,dx:p.x-it.x,dy:p.y-it.y,moved:false};
+    if(selId!==it.id){selId=it.id;renderInsp();}
+    svg.setPointerCapture(e.pointerId);e.preventDefault();
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!drag)return;const it=rItems().find(i=>i.id===drag.id);if(!it)return;
+    const p=svgPt(e);
+    if(!drag.moved){const ox=Math.abs(p.x-drag.dx-it.x),oy=Math.abs(p.y-drag.dy-it.y);if(ox<.08&&oy<.08)return;pushHist();drag.moved=true}
+    it.x=p.x-drag.dx;it.y=p.y-drag.dy;clampIt(it);renderRoomLight();
+  });
+  const end=()=>{if(!drag)return;const m=drag.moved;drag=null;renderRoom();if(m)touch('room')};
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  $('r-insp').addEventListener('input',e=>{
+    const k=e.target.dataset.k;if(!k)return;const it=rItems().find(i=>i.id===selId);if(!it)return;
+    if(k==='name')it.name=e.target.value;
+    else{let v=nrm(e.target.value);const lim={n:[2,14],pcs:[1,24],rows:[1,30],cols:[1,20],w:[.5,30],h:[.5,30]}[k];if(v<lim[0]||v>lim[1])return;it[k]=k==='w'||k==='h'?v:Math.round(v);clampIt(it)}
+    renderRoomLight();touch('room');
+  });
+  $('r-insp').addEventListener('click',e=>{
+    const b=e.target.closest('[data-act]');if(!b)return;const it=rItems().find(i=>i.id===selId);if(!it)return;
+    pushHist();
+    if(b.dataset.act==='rot'){it.rot=it.rot===90?0:90;clampIt(it)}
+    if(b.dataset.act==='del'){S.room.items=S.room.items.filter(i=>i!==it);selId=null}
+    if(b.dataset.act==='dup'){const c={...it,id:'i'+(S.room.nid++),x:it.x+.6,y:it.y+.6};clampIt(c);S.room.items.push(c);selId=c.id}
+    renderRoom();touch('room');
+  });
+  document.addEventListener('keydown',e=>{
+    if(!$('pane-room').classList.contains('on'))return;
+    if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+    const it=rItems().find(i=>i.id===selId);
+    if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('r-undo').click();return}
+    if(!it)return;
+    if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();pushHist();S.room.items=S.room.items.filter(i=>i!==it);selId=null;renderRoom();touch('room')}
+    else if(e.key==='r'||e.key==='R'){if(!['rund','steh','cocktail'].includes(it.type)){pushHist();it.rot=it.rot===90?0:90;clampIt(it);renderRoom();touch('room')}}
+    else if(e.key.startsWith('Arrow')){e.preventDefault();pushHist();const d=.25;if(e.key==='ArrowLeft')it.x-=d;if(e.key==='ArrowRight')it.x+=d;if(e.key==='ArrowUp')it.y-=d;if(e.key==='ArrowDown')it.y+=d;clampIt(it);renderRoom();touch('room')}
+  });
+}
+function renderRoomLight(){ // beim Ziehen/Tippen: Plan + Kapazität, ohne Eingabefelder neu zu bauen
+  const keep=renderInsp;renderInsp=()=>{};try{renderRoom()}finally{renderInsp=keep}
+}
+function fitZoom(){
+  const wrap=$('r-wrap');if(!wrap||!wrap.clientWidth)return;
+  const{w}=dimsOf(S.room.cur);S.room.ppm=clamp(Math.floor((wrap.clientWidth-4)/(w+1.6)),12,60);
+}
+function clearRoom(id){S.room.items=S.room.items.filter(i=>i.room!==id||i.type==='mark')}
+function preset(kind){
+  const cur=S.room.cur,{w:W,h:H}=dimsOf(cur);pushHist();
+  if(kind==='clear'){clearRoom(cur);selId=null;renderRoom();touch('room');return}
+  if(kind==='cer'){
+    S.room.items=S.room.items.filter(i=>!(i.room===cur&&(i.type==='reihen')));
+    const G=S.guests,cols=5,rows=Math.max(1,Math.ceil(G/(2*cols))),bw=cols*.5,bh=rows*.55,gap=1.4;
+    const mid=W/2,y0=Math.max(bh/2+1.5,H/2);
+    for(const sx of[-1,1]){const it=mkItem('reihen',cur,mid+sx*(gap/2+bw/2),y0);it.rows=rows;it.cols=cols;it.name='Trauung '+(sx<0?'links':'rechts');clampIt(it);S.room.items.push(it)}
+    const b=mkItem('mark',cur,mid,Math.max(.8,y0-bh/2-1.1));b.name='Traubogen';clampIt(b);S.room.items.push(b);
+    renderRoom();touch('room');toast(`${rows*cols*2} Stuhlplätze für ${G} Gäste angelegt`);return;
+  }
+  if(kind==='round'){
+    clearRoom(cur);
+    const G=S.guests,n=Math.min(13,Math.max(1,Math.ceil(G/10)));
+    const stageW=cur==='saal'&&W>=20?3:0,danceW=cur==='saal'&&W>=22?5:0;
+    let cfg=null;
+    for(const [useStage,useDance,pitch] of[[1,1,3.55],[1,0,3.55],[1,1,3.3],[1,0,3.3],[0,0,3.3]]){
+      const x0=1.6,x1=W-(useStage?stageW:0)-(useDance?danceW+1.2:0)-(useStage?.8:.4);
+      const cols=Math.floor((x1-x0+.6)/pitch),rows=Math.floor((H-.8)/pitch);
+      if(cols*rows>=n||(!useStage&&!useDance)){cfg={useStage,useDance,pitch,x0,cols,rows};break}
+    }
+    const{useStage,useDance,pitch,x0,cols,rows}=cfg;
+    const cap=Math.min(n,cols*rows),base=Math.floor(G/n),rest=G-base*n,oy=(H-rows*pitch)/2+pitch/2;
+    for(let i=0;i<cap;i++){
+      const it=mkItem('rund',cur,x0+(i%cols)*pitch+1.45,oy+Math.floor(i/cols)*pitch);
+      it.n=clamp(base+(i<rest?1:0),4,14);it.name='Tisch '+(i+1);clampIt(it);S.room.items.push(it);
+    }
+    if(useStage){const b=mkItem('buehne',cur,W-stageW/2,H/2);b.rot=90;b.w=6;b.h=stageW;clampIt(b);S.room.items.push(b);
+      const dj=mkItem('dj',cur,W-stageW-.6,H/2);dj.rot=90;clampIt(dj);S.room.items.push(dj)}
+    if(useDance){const t=mkItem('tanz',cur,W-stageW-danceW/2-1.2,H/2);t.w=danceW;t.h=Math.min(6,H-3);clampIt(t);S.room.items.push(t)}
+    if(cur==='saal'){
+      const sd=dimsOf('salon');S.room.items=S.room.items.filter(i=>!(i.room==='salon'&&i.type!=='mark'));
+      for(let k=0;k<2;k++){const b=mkItem('buffet','salon',3+k*3,1.2);b.name='Buffet '+(k+1);clampIt(b);S.room.items.push(b)}
+      for(let k=0;k<3;k++){const s=mkItem('steh','salon',sd.w-1.5-k*1.2,sd.h-1.5);clampIt(s);S.room.items.push(s)}
+    }
+    selId=null;renderRoom();touch('room');
+    toast(cap<n?`Nur ${cap} von ${n} Tischen passen – Raum oder Plätze je Tisch anpassen`:`${n} runde Tische für ${G} Gäste angelegt${cur==='saal'?' · Buffet im Salon':''}${!useDance&&cur==='saal'?' · Tanzfläche passt nicht zusätzlich':''}`);
+  }
+}
+
+/* =================== EINLADUNGEN =================== */
+const PRIOS=['A','B','C','D','E'];
+const iRows=()=>S.inv.rows;
+let iView={q:'',g:'',p:'',f:'',sort:'n'};
+function invStats(){
+  const R=iRows(),o={rows:R.length,tr:0,fe:0,vl:0,kids:0,kidsFe:0,zTr:0,zFe:0,sent:0};
+  for(const r of R){
+    const a=+r.anzahl||0,z=+r.zusage||0;
+    if(r.trauung!==false)o.tr+=a;
+    if(r.feier==='Ja'){o.fe+=a;o.kidsFe+=+r.kinder||0;o.zFe+=z}
+    if(r.feier==='Vllt')o.vl+=a;
+    o.kids+=+r.kinder||0;o.zTr+=z;if(r.versendet)o.sent++;
+  }
+  return o;
+}
+function renderInvKpis(){
+  const s=invStats();
+  $('i-kpis').innerHTML=
+   `<div class="kpi"><span class="k">Eingeladene (Trauung)</span><span class="v">${nf(s.tr)}</span><span class="s">${s.rows} Einladungen · ${s.kids} Kinder</span></div>
+    <div class="kpi"><span class="k">Eingeladen zur Feier</span><span class="v blue">${nf(s.fe)}</span><span class="s">+ ${s.vl} vielleicht · ${s.kidsFe} Kinder</span></div>
+    <div class="kpi"><span class="k">Zusagen Trauung</span><span class="v">${nf(s.zTr)}</span><span class="s">${s.tr?Math.round(s.zTr/s.tr*100):0} % der Eingeladenen</span></div>
+    <div class="kpi"><span class="k">Zusagen Feier</span><span class="v good">${nf(s.zFe)}</span><span class="s">${s.fe?Math.round(s.zFe/s.fe*100):0} % der Feier-Einladungen</span></div>
+    <div class="kpi"><span class="k">Einladungen verschickt</span><span class="v">${s.sent} / ${s.rows}</span><span class="s">abgehakt</span></div>
+    <button class="kpi" data-setguests="1"><span class="k">Gästezahl der Feier</span><span class="v">${S.guests}</span><span class="s" style="color:var(--blue)">auf ${s.fe} (Ja) setzen →</span></button>`;
+}
+function renderInvSummary(){
+  const R=iRows(),groups={};
+  for(const r of R){const g=r.gruppe||'(ohne)';const o=groups[g]||(groups[g]={n:0,p:0,f:0,z:0});o.n++;o.p+=+r.anzahl||0;if(r.feier==='Ja'){o.f+=+r.anzahl||0}o.z+=+r.zusage||0}
+  const keys=Object.keys(groups).sort((a,b)=>groups[b].p-groups[a].p);
+  const tot=keys.reduce((a,k)=>({n:a.n+groups[k].n,p:a.p+groups[k].p,f:a.f+groups[k].f,z:a.z+groups[k].z}),{n:0,p:0,f:0,z:0});
+  $('i-bygroup').innerHTML=`<tr><th>Gruppe</th><th>Einl.</th><th>Pers.</th><th>Feier</th><th>Zusagen</th></tr>`+keys.map(k=>`<tr><td>${esc(k)}</td><td class="num">${groups[k].n}</td><td class="num">${groups[k].p}</td><td class="num">${groups[k].f}</td><td class="num">${groups[k].z}</td></tr>`).join('')+`<tr><td><b>Summe</b></td><td class="num"><b>${tot.n}</b></td><td class="num"><b>${tot.p}</b></td><td class="num"><b>${tot.f}</b></td><td class="num"><b>${tot.z}</b></td></tr>`;
+  let cum=0;
+  const prow=[...PRIOS,''].map(p=>{const L=R.filter(r=>(r.prio||'')===p);const pers=L.reduce((a,r)=>a+(+r.anzahl||0),0),fe=L.filter(r=>r.feier==='Ja').reduce((a,r)=>a+(+r.anzahl||0),0);cum+=fe;return{p,pers,fe,cum}});
+  $('i-byprio').innerHTML=`<tr><th>Priorität</th><th>Pers.</th><th>Feier</th><th>Feier kumuliert</th></tr>`+prow.filter(r=>r.pers).map(r=>`<tr><td>${r.p?`<span class="prio ${r.p}">${r.p}</span>`:'–'}</td><td class="num">${r.pers}</td><td class="num">${r.fe}</td><td class="num"><b>${r.cum}</b></td></tr>`).join('');
+}
+const PRIO_ORD=p=>p?p.charCodeAt(0):99;
+function invRowHtml(r){
+  const tg=(k,cls,t)=>`<button class="tg ${cls}" data-tg="${k}" aria-label="${k}">${t}</button>`;
+  return `<div class="irow${r.feier==='Nein'?' s-nein':''}" data-id="${esc(r.id)}">
+   <span class="idx">${r.n}</span>
+   <input class="nmi" data-f="name" value="${esc(r.name)}" placeholder="Name" aria-label="Name">
+   <input data-f="gruppe" list="dl-gruppe" value="${esc(r.gruppe)}" aria-label="Gruppe">
+   <input data-f="stand" list="dl-stand" value="${esc(r.stand)}" aria-label="Stand">
+   <input class="n" data-f="anzahl" inputmode="numeric" value="${esc(r.anzahl)}" aria-label="Personen">
+   <input class="n" data-f="kinder" inputmode="numeric" value="${esc(r.kinder||'')}" aria-label="Kinder">
+   <select data-f="prio" aria-label="Priorität"><option value="">–</option>${PRIOS.map(p=>`<option${r.prio===p?' selected':''}>${p}</option>`).join('')}</select>
+   ${tg('trauung',r.trauung!==false?'on':'',r.trauung!==false?'Ja':'–')}
+   ${tg('feier',r.feier||'Nein',r.feier==='Vllt'?'Vllt.':(r.feier||'Nein'))}
+   ${tg('versendet',r.versendet?'on':'',r.versendet?'✓':'–')}
+   <input class="n" data-f="zusage" inputmode="numeric" value="${esc(r.zusage??'')}" placeholder="–" aria-label="Zusagen Personen">
+   <input data-f="notiz" value="${esc(r.notiz)}" placeholder="Notiz" aria-label="Notiz">
+   <button class="del" data-del="1" aria-label="Löschen">×</button></div>`;
+}
+function renderInvTable(){
+  const R=iRows(),q=iView.q.toLowerCase();
+  const groups=[...new Set(R.map(r=>r.gruppe).filter(Boolean))].sort(),stands=[...new Set(R.map(r=>r.stand).filter(Boolean))].sort();
+  const fg=$('i-fg');fg.innerHTML=`<option value="">Alle Gruppen</option>`+groups.map(g=>`<option${iView.g===g?' selected':''}>${esc(g)}</option>`).join('');
+  $('dl-gruppe').innerHTML=groups.map(g=>`<option value="${esc(g)}">`).join('');$('dl-stand').innerHTML=stands.map(g=>`<option value="${esc(g)}">`).join('');
+  let L=R.filter(r=>(!q||[r.name,r.gruppe,r.stand,r.notiz].join(' ').toLowerCase().includes(q))&&(!iView.g||r.gruppe===iView.g)&&(!iView.p||r.prio===iView.p)&&(!iView.f||r.feier===iView.f));
+  const cmp={n:(a,b)=>a.n-b.n,name:(a,b)=>a.name.localeCompare(b.name,'de'),gruppe:(a,b)=>(a.gruppe||'').localeCompare(b.gruppe||'','de')||a.n-b.n,prio:(a,b)=>PRIO_ORD(a.prio)-PRIO_ORD(b.prio)||a.n-b.n,anzahl:(a,b)=>(+b.anzahl||0)-(+a.anzahl||0)}[iView.sort];
+  L=[...L].sort(cmp);
+  $('i-tbl').innerHTML=`<div class="irow h"><span>#</span><span>Name</span><span>Gruppe</span><span>Stand</span><span style="text-align:center">Pers.</span><span style="text-align:center">Kinder</span><span>Prio</span><span style="text-align:center">Trauung</span><span style="text-align:center">Feier</span><span style="text-align:center">Versendet</span><span style="text-align:center">Zusagen</span><span>Notiz</span><span></span></div>`+
+    (L.length?L.map(invRowHtml).join(''):`<p class="mute" style="padding:24px;text-align:center">Keine Einträge für diesen Filter.</p>`);
+  renderInvKpis();renderInvSummary();
+}
+function bindInv(){
+  const T=$('i-tbl');
+  const find=el=>{const row=el.closest('.irow[data-id]');return row?{row,r:iRows().find(x=>x.id===row.dataset.id)}:{}};
+  const light=()=>{renderInvKpis();renderInvSummary();touch('inv');if(typeof updateHome==='function')updateHome()};
+  T.addEventListener('input',e=>{
+    const f=e.target.dataset.f;if(!f)return;const{r}=find(e.target);if(!r)return;
+    if(['anzahl','kinder','zusage'].includes(f)){const v=e.target.value.trim();r[f]=v===''?(f==='anzahl'?0:''):Math.max(0,Math.round(nrm(v)))}
+    else r[f]=e.target.value;
+    light();
+  });
+  T.addEventListener('change',e=>{if(e.target.dataset.f==='gruppe'||e.target.dataset.f==='stand'||e.target.dataset.f==='prio')renderInvLists()});
+  T.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;const{row,r}=find(b);if(!r)return;
+    if(b.dataset.del){
+      if(b.dataset.arm!=='1'){b.dataset.arm='1';b.classList.add('arm');b.textContent='?';setTimeout(()=>{b.dataset.arm='';b.classList.remove('arm');b.textContent='×'},2500);return}
+      S.inv.rows=iRows().filter(x=>x!==r);row.remove();light();return;
+    }
+    const k=b.dataset.tg;if(!k)return;
+    if(k==='trauung'){r.trauung=!(r.trauung!==false);b.className='tg '+(r.trauung?'on':'');b.textContent=r.trauung?'Ja':'–'}
+    if(k==='versendet'){r.versendet=!r.versendet;b.className='tg '+(r.versendet?'on':'');b.textContent=r.versendet?'✓':'–'}
+    if(k==='feier'){r.feier=r.feier==='Ja'?'Vllt':r.feier==='Vllt'?'Nein':'Ja';b.className='tg '+r.feier;b.textContent=r.feier==='Vllt'?'Vllt.':r.feier;row.classList.toggle('s-nein',r.feier==='Nein')}
+    light();
+  });
+  const refilter=()=>renderInvTable();
+  $('i-q').addEventListener('input',e=>{iView.q=e.target.value;refilter()});
+  $('i-fg').addEventListener('change',e=>{iView.g=e.target.value;refilter()});
+  $('i-fp').addEventListener('change',e=>{iView.p=e.target.value;refilter()});
+  $('i-ff').addEventListener('change',e=>{iView.f=e.target.value;refilter()});
+  $('i-sort').addEventListener('change',e=>{iView.sort=e.target.value;refilter()});
+  $('i-add').onclick=()=>{
+    iView={q:'',g:'',p:'',f:'',sort:'n'};$('i-q').value='';$('i-fp').value='';$('i-ff').value='';$('i-sort').value='n';
+    const n=Math.max(0,...iRows().map(r=>r.n||0))+1;
+    const r={id:'g'+Date.now().toString(36),n,gruppe:'',stand:'',name:'',anzahl:1,kinder:0,prio:'',trauung:true,feier:'Ja',zusage:'',versendet:false,notiz:''};
+    iRows().push(r);renderInvTable();touch('inv');
+    const row=T.querySelector(`[data-id="${r.id}"]`);if(row){row.scrollIntoView({block:'center'});row.querySelector('[data-f=name]').focus()}
+  };
+  $('i-csv').onclick=()=>{
+    const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
+    const rows=[['Gruppe','Stand','Name','Anzahl','Davon Kinder','Priorität','Trauung','Feier','Versendet','Zusagen','Notiz'].map(q).join(';')];
+    for(const r of iRows())rows.push([r.gruppe,r.stand,r.name,r.anzahl,r.kinder||0,r.prio,r.trauung!==false?'Ja':'Nein',r.feier,r.versendet?'Ja':'Nein',r.zusage,r.notiz].map(q).join(';'));
+    const ta=$('i-csvta');ta.value=rows.join('\n');ta.hidden=false;ta.select();
+    try{navigator.clipboard.writeText(ta.value).then(()=>toast('CSV kopiert'),()=>{})}catch(e){}
+  };
+  $('i-imp').onclick=()=>{$('i-impbox').hidden=!$('i-impbox').hidden;if(!$('i-impbox').hidden)$('i-impta').focus()};
+  $('i-impcancel').onclick=()=>{$('i-impbox').hidden=true;$('i-impta').value=''};
+  $('i-impgo').onclick=()=>{
+    const txt=$('i-impta').value.replace(/\r/g,'');if(!txt.trim()){toast('Bitte zuerst CSV einfügen');return}
+    const delim=txt.includes(';')?';':'\t',rows=[];let cur=[],f='',q=false;
+    for(let i=0;i<=txt.length;i++){const c=txt[i];
+      if(q){if(c==='"'&&txt[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else if(c!==undefined)f+=c}
+      else if(c==='"')q=true;else if(c===delim){cur.push(f);f=''}
+      else if(c==='\n'||c===undefined){cur.push(f);f='';if(cur.some(x=>x.trim()))rows.push(cur);cur=[]}else f+=c}
+    if(rows.length&&/^gruppe$/i.test((rows[0][0]||'').trim()))rows.shift();
+    let n=Math.max(0,...iRows().map(r=>r.n||0)),added=0;
+    for(const c of rows){
+      const name=(c[2]||'').trim();if(!name)continue;
+      const z=(c[9]||'').trim();
+      iRows().push({id:'g'+Date.now().toString(36)+added,n:++n,gruppe:(c[0]||'').trim(),stand:(c[1]||'').trim(),name,anzahl:Math.max(0,Math.round(nrm(c[3]))||0),kinder:Math.max(0,Math.round(nrm(c[4]))||0),prio:PRIOS.includes((c[5]||'').trim())?(c[5]).trim():'',trauung:!/^nein$/i.test((c[6]||'').trim()),feier:['Ja','Vllt','Nein'].includes((c[7]||'').trim())?(c[7]).trim():'Nein',versendet:/^ja$/i.test((c[8]||'').trim()),zusage:z===''?'':Math.max(0,Math.round(nrm(z))),notiz:(c[10]||'').trim()});added++;
+    }
+    renderInvTable();touch('inv');updateHome();
+    $('i-impta').value='';$('i-impbox').hidden=true;toast(added?`${added} Einladungen importiert`:'Keine gültigen Zeilen gefunden');
+  };
+  $('i-kpis').addEventListener('click',e=>{if(e.target.closest('[data-setguests]')){setGuests(invStats().fe,'');toast(`Gästezahl auf ${S.guests} gesetzt`);renderInvKpis()}});
+}
+function renderInvLists(){
+  const R=iRows();
+  $('dl-gruppe').innerHTML=[...new Set(R.map(r=>r.gruppe).filter(Boolean))].sort().map(g=>`<option value="${esc(g)}">`).join('');
+  $('dl-stand').innerHTML=[...new Set(R.map(r=>r.stand).filter(Boolean))].sort().map(g=>`<option value="${esc(g)}">`).join('');
+  renderInvSummary();
+}
+
+/* =================== ZEITPLAN =================== */
+const PCATS=['Vertrag & Location','Behörden & Kirche','Dienstleister','Outfit & Ringe','Einladungen & Gäste','Deko & Details','Hochzeitswochenende','Nach der Hochzeit'];
+const PLAN_SEED=[
+ ['2026-12-27','Vertrag & Location','Option beim Alten Obstkeller klären','Optionsfrist des Angebots lief am 27.12.2026 ab – bestätigen lassen, dass der 31.07.2027 noch frei ist und die Konditionen gelten.'],
+ ['2027-01-08','Vertrag & Location','Stornopassus schriftlich klären','Rücktritt unter 8 Monaten vor Mietbeginn: volle Raummiete (3.900 €) möglich. Sonderpassus nur bei Vertragsschluss schriftlich vereinbar.'],
+ ['2027-01-10','Vertrag & Location','Mietvertrag unterschreiben & Anzahlung überweisen','Anzahlung 1.950 €. 14 Tage Widerrufsrecht nach Abschluss.'],
+ ['2027-01-15','Vertrag & Location','Haftpflicht prüfen (Schlüsselverlust)','Verlust eines Schlüssels kostet mindestens 10.000 € (Schließanlage).'],
+ ['2027-01-17','Dienstleister','Fotograf buchen','Externe Dienstleister kosten im Obstkeller nichts extra.'],
+ ['2027-01-24','Dienstleister','DJ und Cousin (Live-Musik) fest zusagen lassen','Technik klären: Akku-Roadboy für Reden und Trauung ist mietbar (50 €).'],
+ ['2027-01-31','Einladungen & Gäste','Save-the-Date verschicken','Erst Priorität A und B, damit die engste Familie den Termin freihält.'],
+ ['2027-02-07','Behörden & Kirche','Standesamt: Termin und Unterlagen klären','Anmeldung der Eheschließung ist erst ab 6 Monaten vor der Trauung möglich. Geburtsurkunden und Ausweise bereitlegen.'],
+ ['2027-02-14','Behörden & Kirche','Kirchliche Trauung: Gespräch mit dem Pfarrer','Termin, Ablauf, Organist, Blumenschmuck und Kosten besprechen.'],
+ ['2027-02-28','Dienstleister','Caterer anfragen und Angebote vergleichen','Caterer und Getränke sind frei wählbar, kein Korkgeld. Buffet ca. 30–55 € pro Person.'],
+ ['2027-03-15','Outfit & Ringe','Brautkleid aussuchen und bestellen','Lieferzeiten oft mehrere Monate – früh bestellen, Änderungen einplanen.'],
+ ['2027-03-15','Outfit & Ringe','Anzug bestellen',''],
+ ['2027-03-31','Outfit & Ringe','Eheringe bestellen','Budget bis 1.000 €, Gravur beim Juwelier erfragen.'],
+ ['2027-03-31','Vertrag & Location','Besichtigungstermin im Obstkeller','Saalmaße nachmessen, Eingang, Treppe und Kaminofen im Raumplan eintragen.'],
+ ['2027-04-15','Deko & Details','Einladungen und Papeterie gestalten','Einladung, Tischkarten, Menükarten, Sitzplan.'],
+ ['2027-04-30','Einladungen & Gäste','Einladungen verschicken','Rund 3 Monate vorher, Rückmeldefrist setzen. Verschickt-Häkchen in der Einladungsliste nutzen.'],
+ ['2027-05-15','Behörden & Kirche','Anmeldung der Eheschließung beim Standesamt','Gebühr 55 € bei deutschen Staatsangehörigen (Stadt Aschaffenburg).'],
+ ['2027-05-31','Einladungen & Gäste','Rückmeldefrist: Zusagen eintragen','Zusagen in die Einladungsübersicht übernehmen, Gästezahl aktualisieren.'],
+ ['2027-05-31','Vertrag & Location','Angebot final auswählen und bestellen','Stühle, Tischwäsche, Sommerpaket und Technik im Angebotsrechner festlegen.'],
+ ['2027-06-05','Outfit & Ringe','Friseur- und Make-up-Probe, Anprobe Kleid',''],
+ ['2027-06-12','Deko & Details','Blumen beim Floristen bestellen, Gastgeschenke besorgen',''],
+ ['2027-06-19','Einladungen & Gäste','Sitzplan und Tischordnung erstellen','Mit dem Raumplan abgleichen.'],
+ ['2027-06-26','Dienstleister','Ablaufplan des Hochzeitstags schreiben','Zeiten, Reden, Programm; an Fotograf, DJ, Caterer schicken.'],
+ ['2027-07-03','Vertrag & Location','Tischstellplan beim Obstkeller abgeben','Vorgabe: 3–4 Wochen vor der Feier. Aus dem Raumplan übernehmen.'],
+ ['2027-07-10','Dienstleister','Finale Gästezahl an Caterer und Obstkeller melden','Grundlage für Nebenkosten und Geschirr.'],
+ ['2027-07-17','Hochzeitswochenende','Trauzeugen und Helfer briefen','Aufbau, Abbau, Deko, Schlüsselverantwortung.'],
+ ['2027-07-24','Hochzeitswochenende','Letzte Absprachen und Notfalltasche',''],
+ ['2027-07-30','Hochzeitswochenende','Schlüsselübergabe und Aufbau (ab 12 Uhr)','Fr 30.07. ab 12 Uhr Zugang zum Saal.'],
+ ['2027-07-31','Hochzeitswochenende','Hochzeitstag: Trauung und Feier','Draußen ab 22 Uhr keine Musik.'],
+ ['2027-08-01','Hochzeitswochenende','Abbau, Reinigung und Übergabe (bis ca. 15 Uhr)','Besenrein, Geschirr gespült und poliert, sonst 32 €/Std. Kein Konfetti, Glitzer oder Reis.'],
+ ['2027-08-07','Nach der Hochzeit','Restbetrag an den Obstkeller überweisen','Gesamtsumme minus 1.950 € Anzahlung.'],
+ ['2027-08-14','Nach der Hochzeit','Namensänderung bei Bank, Versicherung, Behörden','Falls ein Namenswechsel gewünscht ist.'],
+ ['2027-08-31','Nach der Hochzeit','Danksagungen verschicken, Fotos sichten','']
+];
+const mkPlanSeed=()=>PLAN_SEED.map((t,i)=>({id:'t'+(i+1),date:t[0],cat:t[1],title:t[2],note:t[3],done:false}));
+const pTasks=()=>S.plan.tasks;
+const isoToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dayDiff=iso=>{if(!iso)return null;const[a,b,c]=iso.split('-').map(Number),d=new Date(a,b-1,c),n=new Date();n.setHours(0,0,0,0);return Math.round((d-n)/864e5)};
+const MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const fmtDate=iso=>{if(!iso)return 'ohne Datum';const[a,b,c]=iso.split('-').map(Number);return `${String(c).padStart(2,'0')}.${String(b).padStart(2,'0')}.${a}`};
+function dueLabel(t){
+  if(t.done)return['','erledigt'];const d=dayDiff(t.date);if(d===null)return['','kein Datum'];
+  if(d<0)return['red',`${-d} ${-d===1?'Tag':'Tage'} überfällig`];if(d===0)return['orange','heute'];if(d===1)return['orange','morgen'];
+  if(d<=14)return['orange',`in ${d} Tagen`];if(d<=60)return['blue',`in ${d} Tagen`];return['',`in ${Math.round(d/30.4)} Monaten`];
+}
+function renderPlan(){
+  const T=pTasks();if(!T)return;
+  const open=T.filter(t=>!t.done),over=open.filter(t=>t.date&&dayDiff(t.date)<0),next=[...open].filter(t=>t.date&&dayDiff(t.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  $('p-kpis').innerHTML=
+   `<div class="kpi"><span class="k">Offen</span><span class="v">${open.length}</span><span class="s">von ${T.length} Aufgaben</span></div>
+    <div class="kpi"><span class="k">Erledigt</span><span class="v good">${T.length-open.length}</span><span class="s">${T.length?Math.round((T.length-open.length)/T.length*100):0} %</span></div>
+    <div class="kpi"><span class="k">Überfällig</span><span class="v ${over.length?'bad':''}">${over.length}</span><span class="s">${over.length?'bitte zuerst erledigen':'alles im Plan'}</span></div>
+    <div class="kpi" style="grid-column:span 2"><span class="k">Als Nächstes</span><span class="v" style="font-size:20px;line-height:1.25">${next?esc(next.title):'–'}</span><span class="s">${next?`${fmtDate(next.date)} · ${dueLabel(next)[1]}`:''}</span></div>`;
+  const sel=$('p-fc'),curC=sel.value;
+  sel.innerHTML=`<option value="">Alle Bereiche</option>`+PCATS.map(c=>`<option${c===curC?' selected':''}>${esc(c)}</option>`).join('');
+  const q=$('p-q').value.toLowerCase(),fc=sel.value,fs=$('p-fs').value;
+  let L=T.filter(t=>(!q||(t.title+' '+t.note).toLowerCase().includes(q))&&(!fc||t.cat===fc)&&(fs==='all'||(fs==='open'?!t.done:t.done)));
+  L=[...L].sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+  const groups=[];
+  for(const t of L){
+    const key=!t.date?'Ohne Datum':(!t.done&&dayDiff(t.date)<0)?'Überfällig':(()=>{const[a,b]=t.date.split('-').map(Number);return `${MON[b-1]} ${a}`})();
+    let g=groups.find(x=>x.k===key);if(!g){g={k:key,L:[]};groups.push(g)}g.L.push(t);
+  }
+  groups.sort((a,b)=>(a.k==='Überfällig'?-1:b.k==='Überfällig'?1:0));
+  $('p-list').innerHTML=groups.length?groups.map(g=>`<section class="sec"><div class="sh"><h2 style="${g.k==='Überfällig'?'color:var(--red)':''}">${esc(g.k)}</h2><span class="sub mute">${g.L.length}</span></div><div class="lst">${g.L.map(planRow).join('')}</div></section>`).join(''):`<div class="card" style="text-align:center"><p class="mute">Keine Aufgaben für diesen Filter.</p></div>`;
+}
+function planRow(t){
+  const[cls,txt]=dueLabel(t);
+  return `<div class="lr" data-tid="${esc(t.id)}" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:start;${t.done?'opacity:.55':''}">
+   <label class="sw" style="transform:scale(.75);transform-origin:left center;margin:2px -10px 0 0"><input type="checkbox" data-pf="done"${t.done?' checked':''} aria-label="Erledigt: ${esc(t.title)}"><i></i></label>
+   <div>
+    <input class="field" style="background:transparent;padding:0 6px;font-weight:500;${t.done?'text-decoration:line-through':''}" data-pf="title" value="${esc(t.title)}" aria-label="Aufgabe">
+    <input class="field" style="background:transparent;padding:0 6px;height:26px;font-size:13px;color:var(--mute)" data-pf="note" value="${esc(t.note)}" placeholder="Notiz" aria-label="Notiz">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 6px 0">
+     <input class="field" type="date" data-pf="date" value="${esc(t.date)}" style="width:150px;height:30px" aria-label="Fällig am">
+     <select class="field" data-pf="cat" style="width:auto;height:30px" aria-label="Bereich">${PCATS.map(c=>`<option${c===t.cat?' selected':''}>${esc(c)}</option>`).join('')}</select>
+     <span class="pill ${cls}">${esc(txt)}</span>
+    </div></div>
+   <button class="btn sm d" data-pdel="1" aria-label="Aufgabe löschen">×</button></div>`;
+}
+function bindPlan(){
+  const L=$('p-list'),find=el=>{const r=el.closest('[data-tid]');return r?pTasks().find(t=>t.id===r.dataset.tid):null};
+  L.addEventListener('input',e=>{const f=e.target.dataset.pf;if(!f||f==='done'||f==='date'||f==='cat')return;const t=find(e.target);if(t){t[f]=e.target.value;touch('plan')}});
+  L.addEventListener('change',e=>{const f=e.target.dataset.pf;if(!f)return;const t=find(e.target);if(!t)return;
+    if(f==='done')t.done=e.target.checked;else t[f]=e.target.value;touch('plan');renderPlan();updateHome()});
+  L.addEventListener('click',e=>{const b=e.target.closest('[data-pdel]');if(!b)return;
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Löschen?';setTimeout(()=>{b.dataset.arm='';b.textContent='×'},2500);return}
+    const t=find(b);S.plan.tasks=pTasks().filter(x=>x!==t);touch('plan');renderPlan();updateHome()});
+  for(const id of['p-q','p-fc','p-fs'])$(id).addEventListener('input',renderPlan);
+  $('p-add').onclick=()=>{
+    $('p-q').value='';$('p-fc').value='';$('p-fs').value='open';
+    const d=new Date();d.setDate(d.getDate()+7);const iso=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const t={id:'t'+Date.now().toString(36),date:iso,cat:PCATS[0],title:'',note:'',done:false};
+    pTasks().push(t);touch('plan');renderPlan();const r=L.querySelector(`[data-tid="${t.id}"] [data-pf=title]`);if(r){r.scrollIntoView({block:'center'});r.focus()}
+  };
+  $('p-reset').onclick=()=>{
+    const b=$('p-reset');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Wirklich? Eigene Änderungen gehen verloren';setTimeout(()=>{b.dataset.arm='';b.textContent='Standardliste neu laden'},3500);return}
+    b.dataset.arm='';b.textContent='Standardliste neu laden';S.plan.tasks=mkPlanSeed();touch('plan');renderPlan();updateHome();toast('Standardliste geladen');
+  };
+}
+
+/* =================== ÜBERSICHT =================== */
+let appReady=false;
+function updateHome(){
+  if(!appReady||!$('h-kpis'))return;
+  const days=Math.ceil((WEDDING-new Date())/864e5);
+  $('h-days').textContent=days>=0?nf(days):'0';$('h-days-l').textContent=days>=0?(days===1?'Tag bis zur Hochzeit':'Tage bis zur Hochzeit'):'';
+  const st=invStats(),inv=roomInv(),bs=S._bs||{fc:0,budget:0,gap:0,paid:0},G=S.guests;
+  const open=(pTasks()||[]).filter(t=>!t.done),over=open.filter(t=>t.date&&dayDiff(t.date)<0);
+  const al=[];
+  if(new Date()>new Date(2026,11,27,23,59))al.push(['red','<b>Optionsfrist abgelaufen.</b> Das Angebot war bis 27.12.2026 optioniert – Termin und Konditionen beim Obstkeller bestätigen lassen.','offer']);
+  if(bs.gap<0)al.push(['','<b>Budget überschritten:</b> Prognose '+eur0(bs.fc)+' liegt '+eur0(-bs.gap)+' über dem Ziel von '+eur0(bs.budget)+'.','budget']);
+  if(inv.dinner&&inv.dinner<G)al.push(['','<b>Raumplan:</b> '+inv.dinner+' Sitzplätze für '+G+' Gäste – '+(G-inv.dinner)+' fehlen noch.','room']);
+  if(st.fe+st.vl!==G&&st.fe!==G)al.push(['blue','<b>Gästezahl:</b> '+G+' im Angebot, aber '+st.fe+' (Ja) + '+st.vl+' (vielleicht) in der Einladungsliste.','inv']);
+  $('h-alerts').innerHTML=al.map(a=>`<div class="alert ${a[0]}" style="cursor:pointer" data-goto="${a[2]}">${a[1]}</div>`).join('');
+  const k=(tab,label,val,sub,cls='')=>`<button class="kpi" data-goto="${tab}"><span class="k">${label}</span><span class="v ${cls}">${val}</span><span class="s">${sub}</span></button>`;
+  $('h-kpis').innerHTML=
+   k('offer','Angebot Obstkeller',eur0(OFFERR.total),`${eur2(G?OFFERR.total/G:0)} pro Gast`)+
+   k('budget','Budget-Prognose',eur0(bs.fc),bs.gap>=0?`${eur0(bs.gap)} unter dem Ziel`:`${eur0(-bs.gap)} über dem Ziel`,bs.gap>=0?'good':'bad')+
+   k('room','Sitzplätze Essen',`${inv.dinner} / ${G}`,inv.dinner>=G?'reicht für alle Gäste':'im Raumplan noch zu wenig',inv.dinner>=G?'good':'')+
+   k('inv','Eingeladen zur Feier',nf(st.fe),`${st.zFe} Zusagen · ${st.vl} vielleicht`,'blue')+
+   k('plan','Offene Aufgaben',open.length,over.length?`${over.length} überfällig`:'nichts überfällig',over.length?'bad':'');
+  $('h-guests').innerHTML=
+   `<div class="cap"><span>Gästezahl (Angebot, Budget, Raumplan)</span><b class="num">${G}</b></div>
+    <div class="cap"><span>Einladungsliste: Feier „Ja“</span><b class="num">${st.fe}</b></div>
+    <div class="cap"><span>Einladungsliste: Feier „vielleicht“</span><b class="num">${st.vl}</b></div>
+    <div class="cap"><span>Zusagen Feier</span><b class="num">${st.zFe}</b></div>
+    <div class="cap"><span>Sitzplätze Essen im Raumplan</span><b class="num">${inv.dinner}</b></div>
+    <div class="btns" style="margin-top:12px"><button class="btn sm" data-g="${st.fe}">Auf „Ja“ (${st.fe}) setzen</button><button class="btn sm" data-g="${st.fe+st.vl}">Ja + vielleicht (${st.fe+st.vl})</button>${st.zFe?`<button class="btn sm" data-g="${st.zFe}">Auf Zusagen (${st.zFe})</button>`:''}</div>`;
+  const nx=[...open].filter(t=>t.date).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
+  $('h-todo').innerHTML=nx.length?nx.map(t=>{const[c,txt]=dueLabel(t);return `<div><span class="d">${fmtDate(t.date).slice(0,6)}${t.date.slice(0,4)}</span><span style="flex:1">${esc(t.title)}<br><span class="pill ${c}" style="margin-top:3px">${esc(txt)}</span></span></div>`}).join('')+`<div><button class="btn sm" data-goto="plan">Gesamten Zeitplan öffnen</button></div>`:'<p class="mute">Keine offenen Aufgaben – alles erledigt.</p>';
+}
+
+/* =================== START =================== */
+function fillAll(){
+  buildOffer();bindOffer();
+  $('b-budget');bindBudget();
+  buildInvOnce();
+}
+function buildInvOnce(){bindInv();renderInvTable()}
+function applyModule(m){
+  if(m==='core'){$('o-g').value=S.guests;$('b-guests').value=S.guests;calcOffer(false);updateBudget(false);renderRoomCap()}
+  if(m==='offer')applyOffer();
+  if(m==='budget'){buildBudget()}
+  if(m==='room'){renderRoom()}
+  if(m==='inv'){renderInvTable()}
+  if(m==='plan'){renderPlan()}
+  updateHome();
+}
+function boot(d){
+  if(d&&d.S)mergeState(d.S);else{try{mergeState(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}}
+  if(!S.inv.rows)S.inv={rows:P.SEED.map(r=>({...r}))};
+  if(!S.plan.tasks)S.plan={tasks:mkPlanSeed()};
+  buildOffer();bindOffer();
+  $('o-g').value=S.guests;applyOffer();
+  buildBudget();bindBudget();
+  bindRoom();bindInv();renderInvTable();bindPlan();
+  appReady=true;
+  calcOffer(false);updateBudget(false);renderPlan();updateHome();
+  document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+  document.addEventListener('click',e=>{
+    const g=e.target.closest('[data-goto]');if(g&&!g.closest('#b-cats')&&['home','offer','budget','room','inv','plan'].includes(g.dataset.goto)){showTab(g.dataset.goto);return}
+    const s=e.target.closest('#h-guests [data-g]');if(s){setGuests(+s.dataset.g,'');toast('Gästezahl auf '+S.guests+' gesetzt')}
+  });
+  const h=(location.hash||'').slice(1);showTab(['home','offer','budget','room','inv','plan'].includes(h)?h:'home');
+  setSave('');
+  window.claude?.hot?.snapshot(()=>({S}));
+  (async()=>{
+    try{
+      const db=await window.claude?.use?.('db');
+      if(!db){return}
+      const docs={};for(const m of MODS)docs[m]=db.doc('planer/'+m);
+      for(const m of MODS){
+        try{
+          const snap=await docs[m].get();
+          if(snap.exists&&!dirty[m]){const j=snap.data()?.json;if(j){mergeMod(m,JSON.parse(j));applyModule(m)}}
+        }catch(e){}
+      }
+      dbDocs=docs;dbReady=true;
+      if(MODS.some(m=>dirty[m]))flush();else setSave('Gespeichert');
+    }catch(e){}
+  })();
+}
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
+
+</script>
+</body>
+</html>
