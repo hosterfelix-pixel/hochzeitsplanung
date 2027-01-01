@@ -256,6 +256,11 @@ textarea.csv{width:100%;min-height:160px;border:0;border-radius:12px;background:
     <div><h1>Hochzeit im<br>Alten Obstkeller</h1><p>Samstag, 31. Juli 2027 · Mönchberg · Aufbau ab Freitag 12 Uhr</p></div>
     <div class="cd"><b class="num" id="h-days">–</b><span id="h-days-l">Tage bis zur Hochzeit</span></div>
   </div>
+  <div class="card" id="h-loc" style="display:none;margin-bottom:18px"><h2 style="margin-bottom:10px">Eure Hochzeit</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+      <div><label class="mute xs" for="hl-name">Location</label><input class="field" id="hl-name" autocomplete="off" placeholder="z. B. Schloss Beispiel"></div>
+      <div><label class="mute xs" for="hl-date">Hochzeitsdatum</label><input class="field" id="hl-date" type="date"></div></div>
+    <p class="mute xs" style="margin-top:8px">Der Planer ist ortsunabhängig. Mit Datum werden Countdown und die Standard-Aufgaben im Zeitplan auf euren Termin gelegt.</p></div>
   <div id="h-alerts"></div>
   <div class="kpis" id="h-kpis"></div>
   <div class="grid2">
@@ -496,18 +501,20 @@ const eur0=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',max
 const nf=(n,d=0)=>(Number.isFinite(n)?n:0).toLocaleString('de-DE',{maximumFractionDigits:d});
 const nrm=v=>{let s=String(v??'').trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return Number.isFinite(n)?n:0};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const WEDDING=new Date(2027,6,31);
 const OPTION_END=new Date(2026,11,31,20,0);
+const NEU=()=>S.loc.mode==='neutral';
+const locName=()=>NEU()?(S.loc.name||'Location'):'Alter Obstkeller';
+function weddingDate(){if(!NEU())return new Date(2027,6,31);const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(S.loc.date||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
 let toastT=null;
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3200)}
 
 /* ---------- Zustand ---------- */
 const WEB=!window.claude;
 let KEY=WEB?'obstkeller-planer-unsaved':'obstkeller-planer-v1';
-let S={guests:130,offer:{},budget:{budget:'10000',buffer:'5',link:true,v:{},custom:[],closed:{}},room:{cur:'eg',dims:{},items:[],ppm:30,snap:true,nid:1},inv:{rows:null},plan:{tasks:null}};
+let S={guests:130,loc:{mode:WEB?'neutral':'obstkeller',name:'',date:''},offer:{},budget:{budget:'10000',buffer:'5',link:true,v:{},custom:[],closed:{}},room:{cur:'eg',dims:{},items:[],ppm:30,snap:true,nid:1},inv:{rows:null},plan:{tasks:null}};
 const BLANK=JSON.stringify(S);
 const MODS=['core','offer','budget','room','inv','plan'];
-const part=m=>m==='core'?{guests:S.guests}:S[m];
+const part=m=>m==='core'?{guests:S.guests,loc:S.loc}:S[m];
 const dirty={};let dbDocs=null,dbReady=false,saveT=null;
 function setSave(t){const e=$('saveState');if(e)e.textContent=t}
 function touch(m){dirty[m]=true;if(typeof tsMark==='function')tsMark(m);setSave('Speichert …');clearTimeout(saveT);saveT=setTimeout(flush,700)}
@@ -530,6 +537,7 @@ async function flush(){
 function mergeState(src){
   if(!src||typeof src!=='object')return;
   if(typeof src.guests==='number')S.guests=src.guests;
+  S.loc=src.loc?{...S.loc,...src.loc}:{...S.loc,mode:'obstkeller'};
   if(src.offer)S.offer=src.offer;
   if(src.budget)S.budget={...S.budget,...src.budget};
   if(src.room)S.room={...S.room,...src.room};
@@ -538,7 +546,7 @@ function mergeState(src){
 }
 function mergeMod(m,o){
   if(!o)return;
-  if(m==='core'){if(typeof o.guests==='number')S.guests=o.guests}
+  if(m==='core'){if(typeof o.guests==='number')S.guests=o.guests;S.loc=o.loc?{...S.loc,...o.loc}:{...S.loc,mode:'obstkeller'}}
   else if(m==='budget')S.budget={...S.budget,...o};
   else if(m==='room')S.room={...S.room,...o};
   else if(m==='inv'){if(Array.isArray(o.rows))S.inv={rows:o.rows}}
@@ -551,6 +559,7 @@ function setGuests(n,from){
   S.guests=clamp(Math.round(n)||0,0,400);
   if(from!=='o'&&$('o-g'))$('o-g').value=S.guests;
   if(from!=='b'&&$('b-guests'))$('b-guests').value=S.guests;
+  if(from!=='n'&&$('n-g'))$('n-g').value=S.guests;
   calcOffer(false);updateBudget();updateHome();renderRoomCap();touch('core');
 }
 
@@ -639,7 +648,7 @@ function oRow(it){
 }
 const sec=(t,subId,intro,body)=>`<section class="sec"><div class="sh"><h2>${t}</h2><span class="sub num" id="${subId}"></span></div>${intro?`<p class="intro">${intro}</p>`:''}<div class="lst">${body}</div></section>`;
 
-function buildOffer(){
+function buildOfferO(){
   const chairOpt=(val,id,title,desc,ctl,lid)=>`<div class="lr" style="grid-template-columns:auto minmax(0,1fr) auto;align-items:start"><input type="radio" name="o-chair" id="o-ch-${val}" value="${val}"${val==='none'?' checked':''} style="width:22px;height:22px;accent-color:var(--blue);margin-top:2px"><div><label for="o-ch-${val}" class="nm">${title}</label><div class="ds">${desc}</div>${ctl?`<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px" data-opt="${val}">${ctl}</div>`:''}</div><b class="num" id="${lid}"></b></div>`;
   $('o-list').innerHTML=
   sec('Gäste & Grundpreis','o-sub-basis','Pos. 1 und 2 sind fix im Angebot. Die Nebenkosten richten sich nach der Gästezahl (7 €/Gast, mindestens 420 €). Die Gästezahl gilt für alle Bereiche.',
@@ -669,7 +678,7 @@ function buildOffer(){
 
 const oVal=id=>{const e=$('o-q-'+id);return e.type==='checkbox'?(e.checked?1:0):clamp(parseFloat(e.value)||0,0,+e.max||999)};
 const oNum=id=>Math.max(0,parseFloat($(id).value)||0);
-function calcOffer(save=true){
+function calcOfferO(save=true){
   if(!$('o-g'))return;
   const g={gaeste:oNum('o-g'),party:oNum('o-pg')};
   const nk=Math.max(420,7*g.gaeste+3.5*g.party);
@@ -725,7 +734,7 @@ function calcOffer(save=true){
   if(typeof updateBudget==='function'&&$('b-kpis')&&$('b-kpis').children.length)updateBudget(false);
   if(typeof updateHome==='function')updateHome();
 }
-function applyOffer(){
+function applyOfferO(){
   document.querySelectorAll('#o-list input,#o-list select').forEach(e=>{
     const v=S.offer[e.id];if(v==null||e.id==='o-g')return;
     if(e.type==='checkbox'||e.type==='radio')e.checked=!!v;else e.value=v;
@@ -733,21 +742,25 @@ function applyOffer(){
   $('o-g').value=S.guests;
   calcOffer(false);
 }
-function bindOffer(){
+function bindOfferO(){
   const L=$('o-list');
+  if(!L._b){L._b=1;
   L.addEventListener('input',e=>{
+    if(NEU())return;
     if(e.target.id==='o-g'){setGuests(parseFloat(e.target.value)||0,'o');calcOffer();return}
     const opt=e.target.closest('[data-opt]');if(opt){const r=$('o-ch-'+opt.dataset.opt);if(r)r.checked=true}
     calcOffer();
   });
-  L.addEventListener('change',e=>{const opt=e.target.closest('[data-opt]');if(opt){const r=$('o-ch-'+opt.dataset.opt);if(r)r.checked=true}calcOffer()});
+  L.addEventListener('change',e=>{if(NEU())return;const opt=e.target.closest('[data-opt]');if(opt){const r=$('o-ch-'+opt.dataset.opt);if(r)r.checked=true}calcOffer()});
   L.addEventListener('click',e=>{
+    if(NEU())return;
     const b=e.target.closest('button[data-s]');if(!b)return;
     const inp=$(b.dataset.s);const st=+inp.step||1,mx=+inp.max||999;
     inp.value=clamp((parseFloat(inp.value)||0)+(+b.dataset.d)*st,0,mx);
     inp.dispatchEvent(new Event('input',{bubbles:true}));
   });
-  $('o-reset').onclick=()=>{
+  }
+  if($('o-reset'))$('o-reset').onclick=()=>{
     L.querySelectorAll('input,select').forEach(e=>{if(e.id==='o-g')return;
       if(e.type==='checkbox')e.checked=false;else if(e.type==='radio')e.checked=e.id==='o-ch-none';else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=e.defaultValue});
     calcOffer();
@@ -760,6 +773,7 @@ function bindOffer(){
 
 /* =================== BUDGET =================== */
 const LINK_HINT={lo3:'Im Obstkeller-Angebot in den Nebenkosten (Pos. 2) enthalten: Vor- und Endreinigung.',lo4:'Mietartikel und Stühle stehen im Angebotsrechner und sind in der Location-Zeile bereits enthalten.',lo5:'Im Obstkeller-Angebot in den Nebenkosten (Pos. 2) enthalten: Strom bis 150 kWh, Wasser, Heizung.'};
+const nnm=t=>!t||!NEU()?t:String(t).replace(/\s*\(Stadt Aschaffenburg\)/g,' (Richtwert)').replace(/Rathaus Aschaffenburg/g,'Standesamt').replace(/Aschaffenburg/g,'eurer Stadt');
 const bMerged=it=>({...it,...(S.budget.v[it.id]||{})});
 const bLinked=it=>it.id==='lo1'&&S.budget.link;
 const bAll=()=>ITEMS.concat(S.budget.custom);
@@ -778,8 +792,8 @@ const bField=(it,f,ph)=>{const m=bMerged(it);return `<input class="field" inputm
 function bRow(it){
   const m=bMerged(it),custom=it.id.startsWith('c'),linked=bLinked(it);
   const name=custom?`<input class="field" style="text-align:left" data-id="${it.id}" data-f="name" id="b-i-${it.id}-name" value="${esc(it.name)}" placeholder="Bezeichnung" aria-label="Bezeichnung">`
-    :`<div>${linked?'Alter Obstkeller – Miete, Nebenkosten &amp; gewählte Optionen':esc(it.name)}</div>`;
-  const hint=linked?'Automatisch aus dem Tab „Angebot“ (aktuelle Gesamtsumme). Ausschalten oben mit „Location aus Angebot übernehmen“.':(S.budget.link&&LINK_HINT[it.id])||it.hint;
+    :`<div>${linked?(NEU()?'Location – Summe aus dem Angebot':'Alter Obstkeller – Miete, Nebenkosten &amp; gewählte Optionen'):esc(nnm(it.name))}</div>`;
+  const hint=linked?'Automatisch aus dem Tab „Angebot“ (aktuelle Gesamtsumme). Ausschalten oben mit „Location aus Angebot übernehmen“.':(S.budget.link&&!NEU()&&LINK_HINT[it.id])||nnm(it.hint);
   const qty=it.pp?`<input class="field" readonly tabindex="-1" value="${S.guests}" aria-label="Menge: Gäste">`:linked?`<input class="field" readonly tabindex="-1" value="1" aria-label="Menge">`:bField(it,'qty');
   const price=linked?`<input class="field" readonly tabindex="-1" id="b-i-${it.id}-price" value="" aria-label="Preis aus Angebot">`:bField(it,'price');
   return `<div class="brow" id="b-row-${it.id}">
@@ -1035,7 +1049,7 @@ function renderRoom(){
   $('r-title').textContent=r.n;$('r-w').value=nf(W,2);$('r-h').value=nf(H,2);
   $('r-area').textContent=r.a?`${nf(W*H,0)} m² (Angabe ${nf(r.a)} m²)`:r.at;
   $('r-w').disabled=$('r-h').disabled=!!r.fixed;
-  $('r-note').innerHTML=`<b>${esc(r.n)}:</b> ${esc(r.d)} Nicht im Plan: Stube im Turm (EG, 25 m²) und Panorama Suite im Turm (OG) – als Zusatzräume buchbar. Eingang, Treppe und Kaminofen bitte als Markierung setzen.`;
+  $('r-note').innerHTML=`<b>${esc(r.n)}:</b> ${esc(r.d)} ${NEU()?'':' Nicht im Plan: Stube im Turm (EG, 25 m²) und Panorama Suite im Turm (OG) – als Zusatzräume buchbar. Eingang, Treppe und Kaminofen bitte als Markierung setzen.'}`;
   $('r-rooms').innerHTML=ROOMS.map(x=>{const seats=rItems().filter(i=>i.room===x.id).reduce((a,i)=>a+seatsOf(i),0);const d=dimsOf(x.id);return `<button class="rchip" data-room="${x.id}" aria-pressed="${x.id===cur}"><b>${esc(x.n)}</b><span>${nf(d.w*d.h)} m²</span> ${seats?`<span class="sc">· ${seats} Plätze</span>`:''}</button>`}).join('');
   renderInsp();renderRoomCap();
 }
@@ -1078,25 +1092,26 @@ function renderRoomCap(){
   const c=roomInv(),G=S.guests;
   const pill=(ok,t)=>`<span class="pill ${ok?'green':'orange'}">${t}</span>`;
   const row=(l,v,p)=>`<div class="cap"><span>${l}</span><span style="display:flex;gap:8px;align-items:center"><b class="num">${v}</b>${p||''}</span></div>`;
-  const need=Math.max(0,c.dinner-20);
+  const need=Math.max(0,c.dinner-(NEU()?0:20));
   box.innerHTML=`<h3 style="margin-bottom:6px">Kapazität &amp; Mietartikel</h3>
    ${row('Sitzplätze Essen',`${c.dinner} / ${G} Gäste`,c.dinner>=G?pill(1,'reicht'):pill(0,`${G-c.dinner} fehlen`))}
-   ${c.dinner>120?row('Kurzexposé: Geschirr &amp; Stühle','bis 120',`<span class="pill orange">${c.dinner-120} über 120</span>`):''}
-   ${c.dinner>150?row('Obstkeller-Maximum','150 sitzend',`<span class="pill red">${c.dinner-150} zu viel</span>`):''}
+   ${!NEU()&&c.dinner>120?row('Kurzexposé: Geschirr &amp; Stühle','bis 120',`<span class="pill orange">${c.dinner-120} über 120</span>`):''}
+   ${!NEU()&&c.dinner>150?row('Obstkeller-Maximum','150 sitzend',`<span class="pill red">${c.dinner-150} zu viel</span>`):''}
    ${row('Sitzplätze Trauung',c.cer,c.cer?(c.cer>=G?pill(1,'reicht'):pill(0,`${G-c.cer} fehlen`)):'')}
-   ${row('Runde Tische (Miete 15 €)',`${c.rund} / 13`,c.rund>13?'<span class="pill red">max. 13</span>':'')}
+   ${NEU()?row('Runde Tische',c.rund)+row('Tische 75 × 75 (Stück)',c.tafelPcs)+row('Stehtische',c.steh)+row('Biertischgarnituren',c.bier)+row('Cocktailsessel',c.cocktail):`   ${row('Runde Tische (Miete 15 €)',`${c.rund} / 13`,c.rund>13?'<span class="pill red">max. 13</span>':'')}
    ${row('Holztische 75 × 75 (40 inkl.)',`${c.tafelPcs} / 40`,c.tafelPcs>40?'<span class="pill red">zu viele</span>':'')}
    ${row('Stehtische (10 inkl.)',`${c.steh} / 10`,c.steh>10?'<span class="pill red">zu viele</span>':'')}
    ${row('Biertischgarnituren (10 inkl.)',`${c.bier} / 10`,c.bier>10?'<span class="pill red">zu viele</span>':'')}
-   ${row('Cocktailsessel (6 inkl.)',`${c.cocktail} / 6`,c.cocktail>6?'<span class="pill red">zu viele</span>':'')}
+   ${row('Cocktailsessel (6 inkl.)',`${c.cocktail} / 6`,c.cocktail>6?'<span class="pill red">zu viele</span>':'')}`}
    ${row('Buffettheken',c.buffet)}
    ${row('Überschneidungen',c.bad,c.bad?'<span class="pill red">prüfen</span>':'<span class="pill green">keine</span>')}
-   ${row('Mietstühle nötig',need,'<span class="mute xs">abzgl. 20 Korbstühle</span>')}
+   ${row('Mietstühle nötig',need,NEU()?'':'<span class="mute xs">abzgl. 20 Korbstühle</span>')}
    <button class="btn p" id="r-push" style="width:100%;margin-top:12px">In Angebotsrechner übernehmen</button>
-   <p class="mute xs" style="margin-top:8px">Überträgt runde Tische, Tischdecken, Stühle und Bühne. Tischstellplan beim Obstkeller bis ca. <b>03.07.2027</b> abgeben (3–4 Wochen vorher).</p>`;
+   <p class="mute xs" style="margin-top:8px">${NEU()?'Überträgt Tische, Stühle und Bühne in die Mengen des Angebots. Tischstellplan bei der Location meist 3–4 Wochen vor der Feier abgeben.':'Überträgt runde Tische, Tischdecken, Stühle und Bühne. Tischstellplan beim Obstkeller bis ca. <b>03.07.2027</b> abgeben (3–4 Wochen vorher).'}</p>`;
   $('r-push').onclick=pushToOffer;
 }
 function pushToOffer(){
+  if(NEU())return nPush();
   const c=roomInv(),set=(id,v)=>{const e=$(id);if(!e)return;if(e.type==='checkbox')e.checked=!!v;else e.value=v};
   const parts=[];
   if(c.rund){set('o-q-rund',Math.min(13,c.rund));set('o-q-tdr',Math.min(13,c.rund));parts.push(`${Math.min(13,c.rund)} runde Tische + Tischdecken`)}
@@ -1192,7 +1207,7 @@ const regionOf=(cur)=>{const{w,h}=dimsOf(cur);return cur==='eg'?EGR.saal:{x:0,y:
 function migrateRoom(){
   const mp={saal:EGR.saal,klein:EGR.sem1,salon:EGR.salon,galerie:null};
   for(const it of S.room.items){if(mp[it.room]){it.x+=mp[it.room].x;it.y+=mp[it.room].y;it.room='eg'}}
-  if(!ROOMS.find(r=>r.id===S.room.cur))S.room.cur='eg';
+  if(!ROOMS.find(r=>r.id===S.room.cur))S.room.cur=ROOMS[0].id;
 }
 function preset(kind){
   const cur=S.room.cur;pushHist();
@@ -1523,25 +1538,25 @@ function bindPlan(){
   };
 }
 
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#p-tpl')){S.plan.tasks=mkPlanSeed();touch('plan');renderPlan();updateHome()}});
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#p-tpl')){if(NEU()){const t=mkPlanSeedN();if(!t){toast('Bitte zuerst auf der Übersicht das Hochzeitsdatum eintragen');return}S.plan.tasks=t}else S.plan.tasks=mkPlanSeed();touch('plan');renderPlan();updateHome()}});
 
 /* =================== ÜBERSICHT =================== */
 let appReady=false;
 function updateHome(){
   if(!appReady||!$('h-kpis'))return;
-  const days=Math.ceil((WEDDING-new Date())/864e5);
-  $('h-days').textContent=days>=0?nf(days):'0';$('h-days-l').textContent=days>=0?(days===1?'Tag bis zur Hochzeit':'Tage bis zur Hochzeit'):'';
+  const wd=weddingDate(),days=wd?Math.ceil((wd-new Date())/864e5):null;
+  $('h-days').textContent=days===null?'–':days>=0?nf(days):'0';$('h-days-l').textContent=days===null?'Datum eintragen':days>=0?(days===1?'Tag bis zur Hochzeit':'Tage bis zur Hochzeit'):'';
   const st=invStats(),inv=roomInv(),bs=S._bs||{fc:0,budget:0,gap:0,paid:0},G=S.guests;
   const open=(pTasks()||[]).filter(t=>!t.done),over=open.filter(t=>t.date&&dayDiff(t.date)<0);
   const al=[];
-  if(new Date()>OPTION_END)al.push(['red','<b>Optionsfrist abgelaufen.</b> Das Angebot war bis 31.12.2026 abends optioniert – Termin und Konditionen beim Obstkeller bestätigen lassen.','offer']);
+  if(!NEU()&&new Date()>OPTION_END)al.push(['red','<b>Optionsfrist abgelaufen.</b> Das Angebot war bis 31.12.2026 abends optioniert – Termin und Konditionen beim Obstkeller bestätigen lassen.','offer']);
   if(bs.gap<0)al.push(['','<b>Budget überschritten:</b> Prognose '+eur0(bs.fc)+' liegt '+eur0(-bs.gap)+' über dem Ziel von '+eur0(bs.budget)+'.','budget']);
   if(inv.dinner&&inv.dinner<G)al.push(['','<b>Raumplan:</b> '+inv.dinner+' Sitzplätze für '+G+' Gäste – '+(G-inv.dinner)+' fehlen noch.','room']);
   if(st.fe+st.vl!==G&&st.fe!==G)al.push(['blue','<b>Gästezahl:</b> '+G+' im Angebot, aber '+st.fe+' (Ja) + '+st.vl+' (vielleicht) in der Einladungsliste.','inv']);
   $('h-alerts').innerHTML=al.map(a=>`<div class="alert ${a[0]}" style="cursor:pointer" data-goto="${a[2]}">${a[1]}</div>`).join('');
   const k=(tab,label,val,sub,cls='')=>`<button class="kpi" data-goto="${tab}"><span class="k">${label}</span><span class="v ${cls}">${val}</span><span class="s">${sub}</span></button>`;
   $('h-kpis').innerHTML=
-   k('offer','Angebot Obstkeller',eur0(OFFERR.total),`${eur2(G?OFFERR.total/G:0)} pro Gast`)+
+   k('offer',NEU()?'Angebot Location':'Angebot Obstkeller',eur0(OFFERR.total),`${eur2(G?OFFERR.total/G:0)} pro Gast`)+
    k('budget','Budget-Prognose',eur0(bs.fc),bs.gap>=0?`${eur0(bs.gap)} unter dem Ziel`:`${eur0(-bs.gap)} über dem Ziel`,bs.gap>=0?'good':'bad')+
    k('room','Sitzplätze Essen',`${inv.dinner} / ${G}`,inv.dinner>=G?'reicht für alle Gäste':'im Raumplan noch zu wenig',inv.dinner>=G?'good':'')+
    k('inv','Eingeladen zur Feier',nf(st.fe),`${st.zFe} Zusagen · ${st.vl} vielleicht`,'blue')+
@@ -1555,6 +1570,182 @@ function updateHome(){
     <div class="btns" style="margin-top:12px"><button class="btn sm" data-g="${st.fe}">Auf „Ja“ (${st.fe}) setzen</button><button class="btn sm" data-g="${st.fe+st.vl}">Ja + vielleicht (${st.fe+st.vl})</button>${st.zFe?`<button class="btn sm" data-g="${st.zFe}">Auf Zusagen (${st.zFe})</button>`:''}</div>`;
   const nx=[...open].filter(t=>t.date).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6);
   $('h-todo').innerHTML=nx.length?nx.map(t=>{const[c,txt]=dueLabel(t);return `<div><span class="d">${fmtDate(t.start||t.date).slice(0,5)}–${fmtDate(t.date).slice(0,5)}</span><span style="flex:1">${esc(t.title)}<br><span class="pill ${c}" style="margin-top:3px">${esc(txt)}</span></span></div>`}).join('')+`<div><button class="btn sm" data-goto="plan">Gesamten Zeitplan öffnen</button></div>`:'<p class="mute">Keine offenen Aufgaben – alles erledigt.</p>';
+}
+
+/* =================== ORTSUNABHÄNGIGER MODUS =================== */
+// Bestehende Pläne (Obstkeller) bleiben unverändert: S.loc.mode==='obstkeller'.
+// Neue Konten starten mit mode 'neutral': eigener Angebotsrechner, freie Räume, Ort und Datum frei wählbar.
+const ROOMS_O=ROOMS.slice();
+const ROOMS_N=[
+ {id:'n1',n:'Festsaal',a:null,at:'Maße oben eintragen',w:16,h:10,d:'Trage oben Breite und Tiefe eures Raums ein. Tische, Stühle und Bühne lassen sich frei platzieren und drehen.'},
+ {id:'n2',n:'Nebenraum',a:null,at:'Maße oben eintragen',w:8,h:6,d:'Zweiter Raum, z. B. für Sektempfang, Lounge oder Kinderecke.'},
+ {id:'n3',n:'Außenbereich',a:null,at:'Maße oben eintragen',w:20,h:12,d:'Terrasse oder Garten, z. B. für freie Trauung oder Empfang.'}
+];
+let OMODE=null,ASIDE0=null;
+
+const N_ROWS=[
+ {id:'n1',n:'Raummiete',k:'fix',p:'',q:1,on:true},
+ {id:'n2',n:'Nebenkosten & Reinigung',k:'fix',p:'',q:1,on:true},
+ {id:'n3',n:'Service / Geschirr pro Gast',k:'gast',p:'',q:1,on:false},
+ {id:'n4',n:'Stühle',k:'stk',p:'',q:0,on:true},
+ {id:'n5',n:'Tische',k:'stk',p:'',q:0,on:true},
+ {id:'n6',n:'Tischwäsche',k:'stk',p:'',q:0,on:true},
+ {id:'n7',n:'Technik & Deko (Miete)',k:'fix',p:'',q:1,on:false},
+ {id:'n8',n:'Puffer für Unvorhergesehenes',k:'fix',p:'',q:1,on:false}
+];
+const N_ASIDE=`<h2>Zusammenfassung</h2>
+ <div class="ln"><span>Gäste</span><span class="ctl" id="n-gw"></span></div>
+ <div class="ln t"><span>Gesamt</span><span class="num" id="n-tot"></span></div>
+ <div class="ln m"><span>pro Gast</span><span class="num" id="n-pp"></span></div>
+ <div class="ln"><span>Anzahlung bei Vertrag</span><input class="field num" id="n-anz" inputmode="decimal" autocomplete="off" placeholder="0,00 €" style="width:110px;text-align:right"></div>
+ <div class="ln"><span>Rest</span><span class="num" id="n-rest"></span></div>
+ <div class="btns" style="margin-top:14px"><button class="btn p" id="o-copy">Auswahl kopieren</button></div>
+ <div class="mute xs" id="o-copyMsg" style="margin-top:6px"></div>
+ <div id="o-sel" style="margin-top:12px"></div>`;
+
+function nInit(){if(!S.offer||!S.offer.n)S.offer={n:1,rows:N_ROWS.map(r=>({...r})),anz:''}}
+const nRows=()=>S.offer.rows;
+const nAmt=r=>{if(!r.on)return 0;const p=nrm(r.p);return r.k==='gast'?p*S.guests:r.k==='stk'?p*(Math.max(0,+r.q)||0):p};
+function nRow(r){
+  return `<div class="lr nrow${r.on?' on':''}" data-id="${esc(r.id)}"><div><input class="field" data-f="n" value="${esc(r.n)}" placeholder="Bezeichnung" aria-label="Bezeichnung" style="background:transparent;padding-left:0;font-weight:500"></div>
+   <div class="ctl" style="flex-wrap:wrap">
+    <select class="field" data-f="k" aria-label="Abrechnung" style="width:auto"><option value="fix"${r.k==='fix'?' selected':''}>pauschal</option><option value="gast"${r.k==='gast'?' selected':''}>pro Gast</option><option value="stk"${r.k==='stk'?' selected':''}>pro Stück</option></select>
+    <input class="field" data-f="p" inputmode="decimal" autocomplete="off" placeholder="Preis €" aria-label="Preis" value="${esc(r.p)}" style="width:92px;text-align:right">
+    <input class="field" data-f="q" type="number" min="0" inputmode="numeric" aria-label="Anzahl" value="${+r.q||0}" style="width:70px;text-align:center;${r.k==='stk'?'':'display:none'}">
+    <label class="sw"><input type="checkbox" data-f="on" aria-label="Einrechnen"${r.on?' checked':''}><i></i></label>
+    <span class="lt num" data-lt></span><button class="btn sm d" data-del aria-label="Zeile löschen">✕</button></div></div>`;
+}
+function nBuild(){
+  nInit();
+  $('o-list').innerHTML=`<section class="sec"><div class="sh"><h2>Angebot deiner Location</h2><span class="sub num" id="n-sub"></span></div>
+   <p class="intro">Trage hier die Posten aus dem Angebot eurer Location ein – Preis, Abrechnung und Menge. Mit dem Schalter rechnest du einen Posten ein oder aus, so kannst du Varianten vergleichen. Die Summe fließt ins Budget und in die Übersicht.</p>
+   <div class="lst" id="n-lst">${nRows().map(nRow).join('')}</div>
+   <div class="btns" style="margin:12px 4px"><button class="btn" id="n-add">+ Posten hinzufügen</button></div></section>`;
+  $('n-gw').innerHTML=stp('n-g',400,S.guests,1,'Gäste');
+  $('n-anz').value=S.offer.anz||'';
+  nCalc(false);
+}
+function nCalc(save=true){
+  if(!$('n-lst')){return}
+  let tot=0,nk=0;const lines=[];
+  for(const r of nRows()){
+    const a=nAmt(r);tot+=a;if(r.on&&r.k==='gast')nk+=a;
+    const el=document.querySelector(`#n-lst [data-id="${r.id}"]`);
+    if(el){el.querySelector('[data-lt]').textContent=r.on&&a?eur2(a):'';el.classList.toggle('on',!!r.on)}
+    if(r.on&&a)lines.push([r.k==='stk'?`${+r.q||0} × ${r.n}`:r.k==='gast'?`${r.n} (${S.guests} Gäste)`:r.n,a]);
+  }
+  const anz=nrm(S.offer.anz);
+  $('n-sub').textContent=tot?eur2(tot):'';
+  $('n-tot').textContent=eur2(tot);$('o-hTotal').textContent=eur2(tot);$('o-hDiff').textContent='';
+  const pp=S.guests;$('n-pp').textContent=pp&&tot?eur2(tot/pp):'–';
+  $('n-rest').textContent=eur2(tot-anz);
+  $('o-sel').innerHTML=lines.length?lines.map(([n,c])=>`<div><span>${esc(n)}</span><span class="num">${eur2(c)}</span></div>`).join(''):'<p class="mute xs">Noch keine Preise eingetragen.</p>';
+  OFFERR={total:tot,nk,opt:tot-nk,ev:0,lines,gaeste:S.guests,chair:''};
+  if(save)touch('offer');
+  if(typeof updateBudget==='function'&&$('b-kpis')&&$('b-kpis').children.length)updateBudget(false);
+  if(typeof updateHome==='function')updateHome();
+}
+function nBind(){
+  const L=$('o-list');
+  if(!L._n){L._n=1;
+    L.addEventListener('input',e=>{
+      if(!NEU())return;
+      const el=e.target.closest('[data-f]');if(!el)return;
+      const row=nRows().find(r=>r.id===el.closest('[data-id]').dataset.id);if(!row)return;
+      const f=el.dataset.f;
+      if(f==='on')row.on=el.checked;else if(f==='q')row.q=Math.max(0,+el.value||0);else row[f]=el.value;
+      if(f==='k')el.closest('[data-id]').querySelector('[data-f=q]').style.display=row.k==='stk'?'':'none';
+      nCalc();
+    });
+    L.addEventListener('click',e=>{
+      if(!NEU())return;
+      if(e.target.closest('#n-add')){nRows().push({id:'x'+Date.now().toString(36),n:'',k:'fix',p:'',q:1,on:true});touch('offer');nBuild();const f=[...document.querySelectorAll('#n-lst [data-f=n]')].pop();if(f)f.focus();return}
+      const d=e.target.closest('[data-del]');if(!d)return;
+      const id=d.closest('[data-id]').dataset.id,r=nRows().find(x=>x.id===id);
+      if(r&&(r.n||r.p)&&!confirm('Posten „'+(r.n||'ohne Namen')+'“ löschen?'))return;
+      S.offer.rows=nRows().filter(x=>x.id!==id);touch('offer');nBuild();
+    });
+  }
+  const A=$('o-sum');
+  if(!A._n){A._n=1;
+    A.addEventListener('input',e=>{if(!NEU()||e.target.id!=='n-anz')return;S.offer.anz=e.target.value;nCalc()});
+    A.addEventListener('input',e=>{if(!NEU()||e.target.id!=='n-g')return;setGuests(parseFloat(e.target.value)||0,'n')});
+    A.addEventListener('click',e=>{
+      if(!NEU())return;const b=e.target.closest('button[data-s]');if(!b)return;
+      const inp=$(b.dataset.s);inp.value=clamp((parseFloat(inp.value)||0)+(+b.dataset.d),0,+inp.max||999);inp.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  }
+}
+function nPush(){
+  nInit();const c=roomInv(),parts=[];
+  const put=(name,k,q)=>{
+    if(!q)return;let r=nRows().find(x=>x.k==='stk'&&x.n.toLowerCase().startsWith(name.toLowerCase()));
+    if(!r){r={id:'x'+Date.now().toString(36)+name.length,n:name,k:'stk',p:'',q:0,on:true};nRows().push(r)}
+    r.q=q;r.on=true;parts.push(`${q} ${name}`);
+  };
+  put('Tische','stk',c.rund+c.tafel+c.bier);
+  put('Stühle','stk',c.dinner);
+  if(c.buehne){let r=nRows().find(x=>/bühne/i.test(x.n));if(!r){r={id:'xb'+Date.now().toString(36),n:'Bühne',k:'fix',p:'',q:1,on:true};nRows().push(r)}r.on=true;parts.push('Bühne')}
+  touch('offer');nBuild();
+  toast(parts.length?`Ins Angebot übernommen: ${parts.join(', ')} – Preise bitte eintragen`:'Noch nichts im Plan zu übernehmen');
+}
+
+/* ---- Umschalter Obstkeller / neutral ---- */
+function mountOffer(){
+  const aside=$('o-sum');if(ASIDE0===null)ASIDE0=aside.innerHTML;
+  if(NEU()){aside.innerHTML=N_ASIDE;nBuild();nBind()}
+  else{aside.innerHTML=ASIDE0;buildOfferO()}
+  if(!NEU())bindOfferO();
+  if(NEU())$('o-copy').onclick=async()=>{
+    const wd=weddingDate();
+    const t=[`Auswahl Hochzeit ${locName()}${wd?', '+fmtDate(S.loc.date):''}`,...OFFERR.lines.map(([n,c])=>`- ${n}: ${eur2(c)}`),`Gesamt: ${eur2(OFFERR.total)}`].join('\n');
+    try{await navigator.clipboard.writeText(t);$('o-copyMsg').textContent='In die Zwischenablage kopiert.'}catch(e){$('o-copyMsg').textContent='Kopieren nicht möglich – Liste unten markieren.'}
+  };
+  OMODE=S.loc.mode;
+}
+function calcOffer(save=true){return NEU()?nCalc(save):calcOfferO(save)}
+function applyOffer(){if(OMODE!==S.loc.mode){mountOffer();return}if(NEU()){nBuild()}else applyOfferO()}
+
+function setTxt(sel,t){const e=document.querySelector(sel);if(e)e.textContent=t}
+function locTexts(){
+  const neu=NEU(),wd=weddingDate(),nm=S.loc.name||'';
+  const long=wd?wd.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'';
+  document.title=neu?('Hochzeitsplanung'+(nm?' · '+nm:'')):'Hochzeitsplanung · Alter Obstkeller';
+  setTxt('.brand span',neu?[nm||'Location offen',wd?wd.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'Datum offen'].join(' · '):'Alter Obstkeller · Sa, 31.07.2027');
+  const h=document.querySelector('#pane-home .hero h1'),p=document.querySelector('#pane-home .hero p');
+  if(h&&p){
+    if(neu){h.innerHTML=nm?'Hochzeit<br>'+esc(nm):'Unsere<br>Hochzeit';p.textContent=[long||'Datum noch offen',nm&&'Location: '+nm].filter(Boolean).join(' · ')||'Trage unten Location und Datum ein'}
+    else{h.innerHTML='Hochzeit im<br>Alten Obstkeller';p.textContent='Samstag, 31. Juli 2027 · Mönchberg · Aufbau ab Freitag 12 Uhr'}
+  }
+  setTxt('#pane-offer .phead p',neu?'Preisrechner für das Angebot eurer Location. Alles so eintragen, wie es im Angebot steht.':'Preisrechner für den Alten Obstkeller – Angebot vom 19.12.2026. Alles brutto inkl. 19 % MwSt.');
+  setTxt('#pane-room .phead p',neu?'Plane euren Raum: Maße eintragen, Tische ziehen und drehen, Sitzplätze zählen und Mengen direkt ins Angebot übernehmen.':'Der echte Grundriss des Alten Obstkellers aus dem Kurzexposé: Saal mit Pfosten und Grundofen, Salon, Seminarräume, Terrasse und Garten. Tische ziehen, Sitzplätze zählen, Mietartikel direkt ins Angebot übernehmen.');
+  const card=$('h-loc');
+  if(card){card.style.display=neu?'':'none';if(neu){if(document.activeElement!==$('hl-name'))$('hl-name').value=S.loc.name||'';if(document.activeElement!==$('hl-date'))$('hl-date').value=S.loc.date||''}}
+}
+function applyLoc(){
+  const neu=NEU();
+  ROOMS.splice(0,ROOMS.length,...(neu?ROOMS_N:ROOMS_O));
+  if(!ROOMS.find(r=>r.id===S.room.cur))S.room.cur=ROOMS[0].id;
+  locTexts();
+  if(OMODE!==S.loc.mode){
+    mountOffer();
+    if(appReady){buildBudget();renderRoom();renderPlan();updateHome()}
+  }
+}
+function bindLoc(){
+  const set=()=>{S.loc.name=$('hl-name').value.trim();S.loc.date=$('hl-date').value;touch('core');locTexts();updateHome();renderPlan()};
+  $('hl-name').addEventListener('input',set);$('hl-date').addEventListener('input',set);
+}
+
+/* ---- Zeitplan-Vorlage ohne Obstkeller-Bezug, relativ zum Hochzeitsdatum ---- */
+function mkPlanSeedN(){
+  const wd=weddingDate();if(!wd)return null;
+  const off=Math.round((wd-new Date(2027,6,31))/864e5);
+  const sh=iso=>{const[a,b,c]=iso.split('-').map(Number);const d=new Date(a,b-1,c+off);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+  const skip=/Optionsfrist|Stornopassus|Haftpflicht/;
+  const ren={'Besichtigungstermin im Obstkeller':'Besichtigungstermin in der Location','DJ und Cousin (Live-Musik) fest zusagen lassen':'DJ und Live-Musik fest zusagen lassen','Tischstellplan beim Obstkeller abgeben':'Tischstellplan bei der Location abgeben','Finale Gästezahl an Caterer und Obstkeller melden':'Finale Gästezahl an Caterer und Location melden','Restbetrag an den Obstkeller überweisen':'Restbetrag an die Location überweisen','Schlüsselübergabe und Aufbau (ab 12 Uhr)':'Schlüsselübergabe und Aufbau','Abbau, Reinigung und Übergabe (bis ca. 15 Uhr)':'Abbau, Reinigung und Übergabe'};
+  const bad=/Obstkeller|€|Kurzexpos|Aschaffenburg|Mönchberg|Draußen|Schlüssel|Fr 30|Cousin|Roadboy|Besenrein/;
+  return PLAN_SEED.filter(t=>!skip.test(t[3])).map((t,i)=>({id:'t'+(i+1),start:sh(t[0]),date:sh(t[1]),cat:t[2],title:ren[t[3]]||t[3],note:bad.test(t[4]||'')?'':t[4],done:false}));
 }
 
 /* =================== Konto, Arbeitsbereiche & Cloud-Sync (Supabase) – nur auf der Webseite, nicht im Claude-Artefakt =================== */
@@ -1612,7 +1803,7 @@ function showGate(note,mode){
   const render=()=>{
     const up=mode==='up',rs=mode==='reset';
     g.innerHTML=`<div class="card" style="max-width:420px;width:100%;padding:28px">
-    <div style="font-size:13px;color:var(--mute);letter-spacing:.02em">Alter Obstkeller · 31.07.2027</div>
+    <div style="font-size:13px;color:var(--mute);letter-spacing:.02em">Planer für eure Hochzeit</div>
     <h1 style="margin:2px 0 6px;font-size:28px;letter-spacing:-.02em">Hochzeitsplanung</h1>
     ${join?`<div class="alert" style="margin:10px 0"><b>Du wurdest eingeladen.</b> Melde dich an oder registriere dich, dann öffnet sich die gemeinsame Planung.</div>`:''}
     ${note?`<div class="alert" style="margin:10px 0">${note}</div>`:''}
@@ -1836,13 +2027,13 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ba
 
 /* =================== START =================== */
 function fillAll(){
-  buildOffer();bindOffer();
+  mountOffer();
   $('b-budget');bindBudget();
   buildInvOnce();
 }
 function buildInvOnce(){bindInv();renderInvTable()}
 function applyModule(m){
-  if(m==='core'){$('o-g').value=S.guests;$('b-guests').value=S.guests;calcOffer(false);updateBudget(false);renderRoomCap()}
+  if(m==='core'){applyLoc();if($('o-g'))$('o-g').value=S.guests;if($('n-g'))$('n-g').value=S.guests;$('b-guests').value=S.guests;calcOffer(false);updateBudget(false);renderRoomCap()}
   if(m==='offer')applyOffer();
   if(m==='budget'){buildBudget()}
   if(m==='room'){renderRoom()}
@@ -1852,14 +2043,14 @@ function applyModule(m){
 }
 function boot(d){
   if(d&&d.S)mergeState(d.S);else{try{mergeState(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}}
+  applyLoc();
   if(!S.inv.rows)S.inv={rows:P.SEED.map(r=>({...r}))};
   migrateRoom();
   if(!S.plan.tasks)S.plan={tasks:WEB?[]:mkPlanSeed()};else migratePlan();
   if(PLAN_MIGRATED)touch('plan');
-  buildOffer();bindOffer();
-  $('o-g').value=S.guests;applyOffer();
+  applyOffer();
   buildBudget();bindBudget();
-  bindRoom();bindInv();renderInvTable();bindPlan();
+  bindRoom();bindInv();renderInvTable();bindPlan();bindLoc();
   appReady=true;
   calcOffer(false);updateBudget(false);renderPlan();updateHome();
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
