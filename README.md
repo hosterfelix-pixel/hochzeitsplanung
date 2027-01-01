@@ -1,5 +1,8 @@
 # Hochzeitsplanung Alter Obstkeller
 
 Planungstool (Angebot, Budget, Raumplan, Zeitplan, Einladungen) als einzelne HTML-Seite.
-Die Seite ist mit einem Passwort verschlüsselt (AES-256-GCM, Entschlüsselung im Browser) – ohne Passwort ist kein Inhalt lesbar.
-Eingaben werden lokal im Browser gespeichert.
+
+- Anmeldung und Registrierung direkt auf der Seite, jede Person startet mit einem leeren Planer.
+- Die Daten liegen in der Cloud (Supabase, geschützt durch Anmeldung) und werden zwischen Geräten abgeglichen.
+- Teilen per Einladungslink.
+- `alt/` enthält die frühere, passwortverschlüsselte Version als Rückfall.
